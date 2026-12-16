@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Iniciación al dibujo | Entre Cuentos</title>
+<meta name="description" content="El lenguaje visual comienza con el trazo. En esta materia se practican la observación, la línea y la composición como base de todo proyecto de diseño.">
+<meta name="theme-color" content="#1B2721">
+<meta property="og:title" content="Iniciación al dibujo | Entre Cuentos">
+<meta property="og:description" content="El lenguaje visual comienza con el trazo. En esta materia se practican la observación, la línea y la composición como base de todo proyecto de diseño.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Splay Serif → Cinzel Decorative · Elegant Serif → Cormorant Garamond · Classic Serif → Libre Baskerville -->
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:wght@500;600;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Paleta del documento A7 */
+  --forest: #1B2721;      /* Verde bosque */
+  --forest-2: #263a2f;
+  --gold: #B18F5D;        /* Oro antiguo */
+  --parch: #F5EAD4;       /* Crema pergamino */
+  --white: #FFFFFF;       /* Blanco suave */
+  --sepia: #8A6A4F;       /* Sepia ilustración */
+  --sepia-d: #6b4f38;     /* sepia oscuro para texto pequeño (contraste AA) */
+  --coal: #3D3D3D;        /* Gris carbón */
+  --splay: "Cinzel Decorative", Georgia, serif;
+  --elegant: "Cormorant Garamond", Georgia, serif;
+  --classic: "Libre Baskerville", Georgia, serif;
+  --h: 76px;
+  /* Textura de pergamino (ruido SVG) */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .54 0 0 0 0 .42 0 0 0 0 .31 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--h) + 8px); }
+body { background: var(--parch); color: var(--coal); font: 400 15px/1.65 var(--classic); }
+a { color: inherit; text-decoration: none; }
+img { width: 100%; display: block; object-fit: cover; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--forest); color: #fff; padding: 10px 16px; }
+.skip:focus { top: 12px; }
+
+/* Tipografía: jerarquía del documento A7 */
+h1, h2 { font-family: var(--splay); font-weight: 700; line-height: 1.15; letter-spacing: .02em; }
+h2 { font-size: clamp(28px, 4.4vw, 46px); color: var(--forest); margin-bottom: 24px; }
+h3 { font-family: var(--elegant); font-weight: 700; font-size: 26px; line-height: 1.15; color: var(--forest); margin-bottom: 10px; }
+p { max-width: 62ch; }
+.label { font: 700 11px var(--classic); letter-spacing: .22em; text-transform: uppercase; color: var(--sepia-d); margin-bottom: 14px; }
+.dark .label, .hero .label { color: var(--gold); }
+
+/* Ornamentos de línea (line art botánico) */
+.sprig { display: block; width: 170px; height: 20px; color: var(--gold); margin: 0 0 26px; }
+.center .sprig { margin-inline: auto; }
+.frame { position: relative; border: 1px solid var(--gold); }
+.frame::after { content: ""; position: absolute; inset: 7px; border: 1px solid rgba(177,143,93,.45); pointer-events: none; }
+
+.paper { background: var(--parch) var(--grain); }
+.dark { background: var(--forest) var(--grain); color: var(--parch); }
+.dark h2, .dark h3 { color: var(--parch); }
+
+/* Menú */
+.top { height: var(--h); position: sticky; top: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; padding: 0 5%; background: var(--forest); border-bottom: 1px solid var(--gold); }
+.brand { display: flex; align-items: center; gap: 12px; color: var(--parch); }
+.mark { width: 44px; height: 44px; border: 1px solid var(--gold); border-radius: 50%; display: grid; place-items: center; font: 700 8px/1.15 var(--splay); text-align: center; color: var(--gold); }
+.brand b { font: 700 19px var(--splay); letter-spacing: .03em; }
+nav { display: flex; gap: 6px; }
+nav a { font: 400 13px var(--classic); color: var(--parch); padding: 8px 14px; border-radius: 6px; transition: background .2s, color .2s; }
+nav a:hover { color: var(--gold); }
+nav a[aria-current] { background: rgba(177,143,93,.22); color: var(--gold); }
+.burger { display: none; width: 44px; height: 44px; background: none; border: 1px solid var(--gold); border-radius: 6px; font-size: 22px; color: var(--gold); cursor: pointer; }
+
+/* Portada */
+.hero { min-height: 680px; display: grid; place-items: center; text-align: center; color: var(--parch); padding: 70px 24px;
+  background: linear-gradient(rgba(27,39,33,.35), rgba(27,39,33,.88)), url("https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1800&q=80") center/cover; }
+.hero h1 { font-size: clamp(54px, 11vw, 128px); color: var(--parch); text-shadow: 0 4px 30px rgba(0,0,0,.55); margin: 8px 0 6px; }
+.hero h1 span { display: block; color: var(--gold); }
+.hero .sub { font: 600 clamp(20px,3vw,28px) var(--elegant); letter-spacing: .3em; text-transform: uppercase; margin: 18px auto 34px; }
+.hero .sprig { margin-inline: auto; }
+
+.btn { display: inline-block; padding: 15px 34px; background: var(--forest); color: var(--parch); border: 1px solid var(--gold); border-radius: 4px; font: 700 12px var(--classic); letter-spacing: .16em; text-transform: uppercase; cursor: pointer; transition: background .25s, color .25s; }
+.btn:hover { background: var(--gold); color: var(--forest); }
+.btn.line { background: transparent; color: var(--sepia-d); border-color: var(--sepia); padding: 11px 20px; font-size: 11px; }
+.btn.line:hover { background: var(--sepia); color: #fff; }
+.dark .btn { background: var(--gold); color: var(--forest); }
+.dark .btn:hover { background: var(--parch); }
+
+.sec { padding: 96px 7%; }
+.center { text-align: center; }
+.center p { margin-inline: auto; }
+.head { margin-bottom: 52px; }
+
+/* ¿Qué es Expo Diseño? */
+.about { display: grid; grid-template-columns: 1fr 1fr; gap: 6%; align-items: center; background: var(--white) var(--grain); }
+.about .media { aspect-ratio: 4/3; padding: 12px; }
+.about .media img { height: 100%; }
+
+/* ¿Por qué Entre Cuentos? */
+.why { display: grid; grid-template-columns: 1fr 1fr; padding: 0; }
+.why-img { min-height: 440px; background: url("https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1000&q=80") center/cover; }
+.why-copy { padding: 80px 8%; align-self: center; }
+.why-copy p { margin-bottom: 16px; color: rgba(245,234,212,.9); }
+
+/* Cuentos */
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+.card { background: var(--parch) var(--grain); color: var(--coal); border: 1px solid var(--gold); display: flex; flex-direction: column; padding: 10px; }
+.card img { height: 300px; border: 1px solid var(--sepia); }
+.card div { padding: 20px 10px 12px; display: flex; flex-direction: column; flex: 1; align-items: flex-start; }
+.dark .card h3 { color: var(--forest); }
+.card p { font-size: 13.5px; flex: 1; margin-bottom: 18px; }
+.more { text-align: center; margin-top: 46px; }
+
+/* Portafolio */
+.work { margin: 0; }
+.work img { height: 260px; border: 1px solid var(--gold); padding: 6px; background: var(--white); }
+.work figcaption { padding-top: 16px; }
+.work small { font: 700 11px var(--classic); letter-spacing: .14em; color: var(--sepia-d); text-transform: uppercase; }
+.work p { font-size: 13.5px; }
+
+/* Redes */
+.social { background: var(--white) var(--grain); }
+.post { border: 1px solid var(--gold); padding: 10px; background: var(--parch); }
+.post img { height: 200px; }
+.post .meta { font: 700 11px var(--classic); letter-spacing: .14em; text-transform: uppercase; color: var(--sepia-d); padding: 16px 4px 4px; }
+.post h3 { padding: 0 4px; font-size: 24px; }
+.post p { font-size: 13.5px; padding: 0 4px 10px; }
+
+/* Contacto */
+.contact { display: grid; grid-template-columns: .9fr 1.1fr; gap: 8%; }
+.icons { display: flex; gap: 10px; margin-top: 28px; }
+.icons a { width: 44px; height: 44px; border: 1px solid var(--sepia); border-radius: 50%; display: grid; place-items: center; color: var(--forest); font-size: 15px; transition: background .2s, color .2s; }
+.icons a:hover { background: var(--forest); color: var(--gold); }
+form { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-content: start; }
+.f { display: flex; flex-direction: column; gap: 6px; border: 0; }
+.f.full, form .btn, #msg { grid-column: 1 / -1; }
+label, legend { font: 700 11px var(--classic); letter-spacing: .16em; text-transform: uppercase; color: var(--coal); }
+input[type=text], input[type=email], textarea { width: 100%; border: 1px solid var(--sepia); background: rgba(255,255,255,.7); padding: 12px; font: 16px var(--classic); color: var(--coal); border-radius: 3px; }
+textarea { min-height: 120px; resize: vertical; }
+input:focus-visible, textarea:focus-visible { outline: 3px solid var(--gold); outline-offset: 1px; }
+.radio { display: flex; align-items: center; gap: 10px; font: 400 14px var(--classic); letter-spacing: 0; text-transform: none; padding: 4px 0; }
+.radio input { accent-color: var(--forest); width: 18px; height: 18px; }
+form .btn { justify-self: start; }
+#msg { color: var(--forest); font-size: 14px; min-height: 1.6em; }
+
+footer { background: var(--forest); color: rgba(245,234,212,.85); border-top: 1px solid var(--gold); padding: 34px 7%; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 12px; }
+footer strong { font: 700 18px var(--splay); color: var(--gold); }
+footer a { color: var(--gold); }
+
+/* Página de cada materia */
+#materia[hidden] { display: none; }
+#materia { min-height: 70vh; }
+.back { display: inline-block; font: 700 12px var(--classic); letter-spacing: .14em; text-transform: uppercase; color: var(--sepia-d); border-bottom: 1px solid var(--gold); margin-bottom: 30px; }
+.mhero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 6%; align-items: center; margin-bottom: 60px; }
+.mhero img { height: 340px; border: 1px solid var(--gold); padding: 8px; background: var(--white); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 28px; }
+.chips span { border: 1px solid var(--sepia); padding: 5px 14px; font-size: 12px; border-radius: 99px; color: var(--sepia-d); }
+.ph { aspect-ratio: 4/3; border: 1px dashed var(--sepia); display: grid; place-items: center; text-align: center; padding: 16px; font-size: 13px; color: var(--sepia-d); background: rgba(255,255,255,.45); }
+.mnav { display: flex; justify-content: space-between; gap: 16px; margin-top: 60px; padding-top: 24px; border-top: 1px solid var(--gold); }
+.mnav a { font: 600 20px var(--elegant); color: var(--forest); }
+.mnav a:hover { color: var(--sepia); }
+@media (max-width: 880px) { .mhero { grid-template-columns: 1fr; } .mhero img { height: 260px; } }
+
+/* Portafolio: tarjetas con enlace */
+.work-link { display: block; color: inherit; }
+.work img { transition: transform .4s; }
+.work-link:hover img { transform: translateY(-4px); }
+.work-link:hover h3 { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 5px; }
+.go { display: inline-block; margin-top: 10px; font: 700 11px var(--classic); letter-spacing: .16em; text-transform: uppercase; color: var(--sepia-d); border-bottom: 1px solid var(--gold); padding-bottom: 2px; }
+.work-link:hover .go { color: var(--forest); }
+
+/* ---- Extras ---- */
+#bar { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: var(--gold); z-index: 60; }
+.hero { position: relative; overflow: hidden; }
+.hero > div { position: relative; }
+.hero > div > * { animation: rise .9s cubic-bezier(.2,.7,.2,1) both; }
+.hero > div > :nth-child(2) { animation-delay: .12s; } .hero > div > :nth-child(3) { animation-delay: .24s; }
+.hero > div > :nth-child(4) { animation-delay: .34s; } .hero > div > :nth-child(5) { animation-delay: .46s; }
+@keyframes rise { from { opacity: 0; transform: translateY(22px); } }
+.corner { position: absolute; width: clamp(56px, 8vw, 96px); aspect-ratio: 1; color: var(--gold); opacity: .85; }
+.c1 { top: 16px; left: 16px; } .c2 { top: 16px; right: 16px; transform: scaleX(-1); }
+.c3 { bottom: 16px; left: 16px; transform: scaleY(-1); } .c4 { bottom: 16px; right: 16px; transform: scale(-1); }
+
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--forest); border-bottom: 1px solid var(--gold); text-align: center; }
+.stats div { padding: 30px 16px; border-right: 1px solid rgba(177,143,93,.3); }
+.stats div:last-child { border: 0; }
+.stats b { display: block; font: 700 clamp(26px, 3.4vw, 38px) var(--splay); color: var(--gold); }
+.stats span { font-size: 12px; color: rgba(245,234,212,.88); }
+
+.search { display: flex; justify-content: center; margin-top: 26px; }
+.search input { width: min(420px, 100%); border: 1px solid var(--gold); background: var(--parch); padding: 13px 16px; font: 16px var(--classic); color: var(--coal); border-radius: 3px; }
+#count { font-size: 13px; margin-top: 12px; color: rgba(245,234,212,.88); }
+.card.hide { display: none; }
+.card button.btn { margin-bottom: 10px; }
+
+dialog { border: 1px solid var(--gold); background: var(--parch) var(--grain); color: var(--coal); width: min(560px, calc(100% - 32px)); margin: auto; padding: 42px 34px 32px; }
+dialog::backdrop { background: rgba(27,39,33,.84); }
+dialog[open] { animation: rise .3s ease-out; }
+dialog h3 { font-size: 34px; }
+dialog dl { margin: 18px 0 26px; display: grid; grid-template-columns: auto 1fr; gap: 10px 18px; font-size: 14px; }
+dialog dt { font: 700 11px var(--classic); letter-spacing: .14em; text-transform: uppercase; color: var(--sepia-d); padding-top: 3px; }
+.x { position: absolute; top: 6px; right: 8px; width: 44px; height: 44px; border: 0; background: none; font-size: 28px; color: var(--forest); cursor: pointer; }
+
+.faq { max-width: 760px; margin: 0 auto; }
+details { border-bottom: 1px solid var(--gold); }
+summary { cursor: pointer; list-style: none; padding: 20px 44px 20px 4px; font: 600 22px var(--elegant); color: var(--forest); position: relative; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; position: absolute; right: 8px; top: 14px; font-size: 28px; color: var(--gold); }
+details[open] summary::after { content: "–"; }
+details p { padding: 0 4px 22px; font-size: 14px; }
+
+#up { position: fixed; right: 18px; bottom: 18px; width: 46px; height: 46px; border-radius: 50%; background: var(--forest); color: var(--gold); border: 1px solid var(--gold); font-size: 20px; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .25s; z-index: 40; }
+#up.show { opacity: 1; pointer-events: auto; }
+@media (max-width: 880px) { .stats { grid-template-columns: repeat(2, 1fr); } .stats div:nth-child(2) { border-right: 0; } }
+@media (prefers-reduced-motion: reduce) { .hero > div > *, dialog[open] { animation: none !important; } }
+
+@media (max-width: 880px) {
+  .burger { display: block; }
+  nav { display: none; position: absolute; top: var(--h); left: 0; right: 0; flex-direction: column; background: var(--forest); padding: 14px 5% 20px; border-bottom: 1px solid var(--gold); }
+  nav.open { display: flex; }
+  nav a { padding: 13px 8px; font-size: 15px; }
+  .about, .why, .contact { grid-template-columns: 1fr; }
+  .why-img { min-height: 300px; }
+  .grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .sec { padding: 68px 6%; }
+  .grid, form { grid-template-columns: 1fr; }
+  .card img { height: 280px; }
+  .brand b { font-size: 15px; }
+  footer { flex-direction: column; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+
+.mtitle { font-family: var(--splay); font-weight: 700; line-height: 1.15; letter-spacing: .02em; font-size: clamp(28px, 4.4vw, 46px); color: var(--forest); margin-bottom: 24px; }
+
+/* ===== Rediseño: wiki sobre pergamino (mockups del documento A7) ===== */
+:root { --title: "Libre Baskerville", Georgia, serif; }
+body { background: var(--parch) var(--grain); }
+h1, h2, .mtitle { font-family: var(--title); font-weight: 700; letter-spacing: 0; color: var(--forest); }
+h2, .mtitle { font-size: clamp(24px, 3.2vw, 34px); }
+h3 { font-family: var(--title); font-size: 18px; }
+.sec { padding: 56px 5%; }
+.why { padding: 0; }
+
+.top { background: var(--parch) var(--grain); border-bottom: 1px solid var(--gold); box-shadow: 0 6px 18px rgba(27,39,33,.1); }
+.brand { color: var(--forest); } .brand b { font-family: var(--splay); font-size: 20px; color: var(--forest); }
+.mark { color: var(--sepia); border-color: var(--sepia); }
+nav a { font: 400 14px var(--title); color: var(--forest); border-radius: 999px; padding: 8px 18px; }
+nav a:hover { color: var(--sepia); }
+nav a[aria-current] { background: var(--forest); color: var(--parch); box-shadow: inset 0 0 0 1px var(--gold); }
+.burger { color: var(--forest); border-color: var(--sepia); }
+
+.wrap { display: grid; grid-template-columns: 250px minmax(0, 1fr); max-width: 1440px; margin: 0 auto; }
+.side { position: sticky; top: var(--h); align-self: start; height: calc(100vh - var(--h)); overflow: auto; padding: 26px 22px; border-right: 1px solid rgba(177,143,93,.55); }
+.side details { border-bottom: 1px solid rgba(177,143,93,.45); }
+.side summary { font: 700 16px var(--title); padding: 13px 24px 13px 0; color: var(--forest); }
+.side summary::after { font-size: 20px; top: 9px; right: 0; }
+.side ul { list-style: none; padding: 0 0 12px 14px; }
+.side li a { display: block; font-size: 13px; padding: 5px 0; color: #4a4a40; }
+.side li a:hover { color: var(--sepia); text-decoration: underline; }
+.side a[aria-current] { color: var(--forest); font-weight: 700; }
+.castle { display: block; width: 100%; max-width: 200px; margin: 26px auto 0; color: var(--sepia); opacity: .8; }
+
+.hero2 { display: grid; grid-template-columns: 1.15fr 1fr; gap: 5%; align-items: center; padding: 36px 5% 28px; }
+.hero2 > * { animation: rise .9s cubic-bezier(.2,.7,.2,1) both; } .hero2 > :nth-child(2) { animation-delay: .15s; }
+.hframe { position: relative; border: 1px solid var(--gold); padding: 8px; background: var(--forest); }
+.hframe img { height: 360px; border: 1px solid var(--gold); }
+.hframe .corner { width: 54px; z-index: 2; }
+.hcopy h1 { font-size: clamp(34px, 4.6vw, 54px); line-height: 1.1; margin-bottom: 14px; }
+.hcopy .sprig { margin-bottom: 18px; } .hcopy p { margin-bottom: 26px; }
+
+.btn { border-radius: 999px; background: var(--forest); color: var(--parch); border: 1px solid var(--gold); box-shadow: inset 0 0 0 2px var(--forest), inset 0 0 0 3px rgba(177,143,93,.65); font: 700 14px var(--title); letter-spacing: .02em; text-transform: none; padding: 13px 30px; }
+.btn:hover { background: var(--sepia); color: #fff; }
+.btn.line { background: var(--sepia); color: var(--parch); border-color: var(--gold); box-shadow: none; padding: 7px 22px; font-size: 12px; }
+.btn.line:hover { background: var(--forest); }
+
+.stats { background: transparent; margin: 0 5%; border-block: 1px solid var(--gold); }
+.stats div { border-color: rgba(177,143,93,.5); } .stats b { color: var(--sepia); } .stats span { color: var(--coal); }
+.head:not(.center) h2, .about h2, .contact h2 { display: flex; align-items: center; gap: 18px; }
+.head:not(.center) h2::after, .about h2::after, .contact h2::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--gold), transparent); }
+.head:not(.center) .sprig, .about .sprig, .contact .sprig { display: none; }
+
+.card { background: var(--white) var(--grain); box-shadow: inset 0 0 0 4px var(--white), inset 0 0 0 5px rgba(177,143,93,.55); padding: 12px; text-align: center; }
+.card img { height: 190px; }
+.card div { align-items: center; padding: 16px 8px 10px; }
+.card h3 { font-size: 17px; color: var(--forest); } .card p { color: var(--coal); }
+.search input { background: var(--white); } #count { color: var(--sepia-d); }
+.social { background: rgba(177,143,93,.12) var(--grain); }
+
+footer { background: var(--forest) var(--grain); border-top: 2px solid var(--gold); padding: 36px 5% 22px; display: grid; grid-template-columns: 1.1fr repeat(3, 1fr) auto; gap: 28px; align-items: start; color: var(--parch); font-size: 12px; }
+footer h4 { font: 700 13px var(--title); color: var(--parch); margin-bottom: 10px; }
+footer ul { list-style: none; padding: 0; } footer li { padding: 2px 0; }
+footer li a { color: rgba(245,234,212,.85); } footer a:hover { color: var(--gold); }
+.fbrand { font: 700 24px/1.1 var(--splay); } .fsmall { margin-top: 12px; opacity: .8; }
+.fsoc { display: flex; gap: 10px; } .fsoc a { width: 38px; height: 38px; border: 1px solid var(--gold); border-radius: 50%; display: grid; place-items: center; color: var(--gold); }
+.fbot { grid-column: 1 / -1; border-top: 1px solid rgba(177,143,93,.35); padding-top: 16px; display: flex; justify-content: space-between; gap: 12px; }
+
+@media (max-width: 1000px) { .wrap { display: block; } .side { display: none; } }
+@media (max-width: 880px) {
+  nav { background: var(--parch); }
+  .hero2 { grid-template-columns: 1fr; } .hframe img { height: 240px; }
+  footer { grid-template-columns: 1fr 1fr; } .fbot { flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) { .hero2 > * { animation: none !important; } }
+
+.about { background: transparent; }
+
+</style>
+</head>
+
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<div id="bar" aria-hidden="true"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="sprig" viewBox="0 0 170 20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+    <path d="M6 10h158"/>
+    <path d="M85 10c-5-8-5-12 0-9 5-3 5 1 0 9z" fill="currentColor"/>
+    <path d="M60 10c-6-8-14-8-20-3 6 6 14 6 20 3zM110 10c6-8 14-8 20-3-6 6-14 6-20 3z"/>
+    <path d="M32 10c-5 6-11 7-17 3 5-6 11-7 17-3zM138 10c5 6 11 7 17 3-5-6-11-7-17-3z"/>
+  </symbol>
+  <symbol id="corner" viewBox="0 0 90 90" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+    <path d="M4 86V30C4 16 16 4 30 4h56"/><path d="M14 86V34c0-11 9-20 20-20h52" opacity=".5"/>
+    <path d="M30 30c10 0 14 8 10 15-6-2-12-6-10-15zM30 30c0 10 8 14 15 10-2-6-6-12-15-10z" fill="currentColor"/>
+  </symbol>
+</svg>
+
+<header class="top">
+  <a class="brand" href="index.html#inicio" aria-label="Entre Cuentos, ir al inicio">
+    <span class="mark" aria-hidden="true">ENTRE<br>CUENTOS</span>
+    <b>Entre Cuentos</b>
+  </a>
+  <button class="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">☰</button>
+  <nav id="nav" aria-label="Principal">
+    <a href="index.html#inicio">Inicio</a>
+    <a href="index.html#cuentos">Cuentos</a>
+    <a href="index.html#portafolio" aria-current="page">Portafolio</a>
+    <a href="index.html#redes">Redes</a>
+    <a href="index.html#contacto">Contacto</a>
+  </nav>
+</header>
+
+<div class="wrap">
+<aside class="side" aria-label="Navegación de la wiki">
+  <details><summary>Cuentos</summary><ul><li><a href="index.html#cuento-bella-durmiente">La Bella Durmiente</a></li><li><a href="index.html#cuento-cenicienta">La Cenicienta</a></li><li><a href="index.html#cuento-caperucita-roja">Caperucita Roja</a></li><li><a href="index.html#cuento-hansel-y-gretel">Hansel y Gretel</a></li><li><a href="index.html#cuento-blanca-nieves">Blanca Nieves</a></li><li><a href="index.html#cuento-lobo-y-cabritos">El Lobo y los Siete Cabritos</a></li></ul></details>
+  <details open><summary>Portafolio</summary><ul><li><a href="dibujo.html" aria-current="page">Iniciación al dibujo</a></li><li><a href="fotografia.html">Fotografía</a></li><li><a href="modelado-3d.html">Modelado y animación 3D</a></li><li><a href="senaletica.html">Señalética y señalización</a></li><li><a href="impresion.html">Sistemas de impresión</a></li><li><a href="vectoriales.html">Imágenes vectoriales</a></li></ul></details>
+  <details><summary>Recursos</summary><ul><li><a href="https://drive.google.com/drive/folders/1yC45oHP_wcAV3M6TzxEJzGehF3pG0WkI?usp=sharing" target="_blank" rel="noopener noreferrer">Carpeta de recursos</a></li></ul></details>
+  <details><summary>Expo Diseño</summary><ul><li><a href="index.html#introduccion">¿Qué es Expo Diseño?</a></li><li><a href="index.html#redes">Redes</a></li><li><a href="index.html#faq">Preguntas frecuentes</a></li><li><a href="index.html#contacto">Contacto</a></li></ul></details>
+  <svg class="castle" viewBox="0 0 200 150" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 140h160M40 140V90l10-8V68l6-6 6 6v14l10 8v50M88 140V70l8-10V38l8-10 8 10v22l8 10v70M130 140V96l8-6V80l5-5 5 5v10l8 6v44M92 70h24M100 112h8v28h-8z"/><path d="M104 28V12l12 4-12 4"/><path d="M20 140c20-6 30-18 40-30M180 140c-18-6-28-16-36-28M30 128c-6-2-9-6-9-11 6 0 9 4 9 11zM170 128c6-2 9-6 9-11-6 0-9 4-9 11z"/></svg>
+</aside>
+<main id="main">
+<section class="sec paper">
+
+  <a class="back" href="index.html#portafolio">← Volver al portafolio</a>
+
+  <div class="mhero">
+    <div>
+      <div class="label">Primer semestre</div>
+      <h1 class="mtitle">Iniciación al dibujo</h1>
+      <svg class="sprig" aria-hidden="true"><use href="#sprig"/></svg>
+      <p>El lenguaje visual comienza con el trazo. En esta materia se practican la observación, la línea y la composición como base de todo proyecto de diseño.</p>
+      <div class="chips"><span>Línea y trazo</span><span>Luz y sombra</span><span>Composición</span></div>
+      <!-- Cambia este enlace por la carpeta de trabajos de esta materia -->
+      <a class="btn" href="https://drive.google.com/drive/folders/1yC45oHP_wcAV3M6TzxEJzGehF3pG0WkI?usp=sharing" target="_blank" rel="noopener noreferrer">Ver carpeta completa<span class="sr-only"> (pestaña nueva)</span></a>
+    </div>
+    <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=700&q=80" alt="" width="700" height="520">
+  </div>
+
+  <div class="label">Trabajos de los estudiantes</div>
+  <div class="grid">
+    <!--
+      Para agregar un trabajo, reemplaza un <div class="ph"> por:
+      <figure class="work">
+        <img src="img/nombre-del-trabajo.webp" alt="Descripción del trabajo" width="700" height="520" loading="lazy">
+        <figcaption><h3>Nombre del trabajo</h3><p>Nombre del estudiante</p></figcaption>
+      </figure>
+    -->
+    <div class="ph">Espacio para el trabajo 1<br>de Iniciación al dibujo</div>
+    <div class="ph">Espacio para el trabajo 2<br>de Iniciación al dibujo</div>
+    <div class="ph">Espacio para el trabajo 3<br>de Iniciación al dibujo</div>
+    <div class="ph">Espacio para el trabajo 4<br>de Iniciación al dibujo</div>
+    <div class="ph">Espacio para el trabajo 5<br>de Iniciación al dibujo</div>
+    <div class="ph">Espacio para el trabajo 6<br>de Iniciación al dibujo</div>
+  </div>
+
+  <nav class="mnav" aria-label="Otras materias">
+    <a href="vectoriales.html">← Diseño de imágenes vectoriales</a>
+    <a href="fotografia.html">Fotografía →</a>
+  </nav>
+
+</section>
+</main>
+</div>
+
+<footer>
+  <div><div class="fbrand">Entre<br>Cuentos</div><p class="fsmall">Expo Diseño 2026 · UVM Villahermosa</p></div>
+  <div><h4>Navegación</h4><ul><li><a href="index.html#inicio">Inicio</a></li><li><a href="index.html#cuentos">Cuentos</a></li><li><a href="index.html#portafolio">Portafolio</a></li><li><a href="index.html#redes">Redes</a></li></ul></div>
+  <div><h4>Materias</h4><ul><li><a href="dibujo.html">Iniciación al dibujo</a></li><li><a href="fotografia.html">Fotografía</a></li><li><a href="modelado-3d.html">Modelado y animación 3D</a></li><li><a href="senaletica.html">Señalética y señalización</a></li><li><a href="impresion.html">Sistemas de impresión</a></li><li><a href="vectoriales.html">Imágenes vectoriales</a></li></ul></div>
+  <div><h4>Recursos y contacto</h4><ul><li><a href="https://drive.google.com/drive/folders/1yC45oHP_wcAV3M6TzxEJzGehF3pG0WkI?usp=sharing" target="_blank" rel="noopener noreferrer">Carpeta de recursos</a></li><li><a href="index.html#faq">Preguntas frecuentes</a></li><li><a href="index.html#contacto">Escríbenos</a></li></ul></div>
+  <div class="fsoc"><a href="index.html#redes" aria-label="Instagram">◎</a><a href="index.html#redes" aria-label="Facebook">f</a><a href="index.html#redes" aria-label="YouTube">▶</a></div>
+  <div class="fbot"><span>© 2026 Entre Cuentos. Todos los derechos reservados.</span><a href="#">Volver arriba ↑</a></div>
+</footer>
+
+<button id="up" aria-label="Volver arriba">↑</button>
+
+<script>
+const burger = document.querySelector('.burger');
+const nav = document.querySelector('#nav');
+function setMenu(open) {
+  nav.classList.toggle('open', open);
+  burger.textContent = open ? '×' : '☰';
+  burger.setAttribute('aria-expanded', open);
+  burger.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+}
+burger.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+nav.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+const bar = document.querySelector('#bar'), up = document.querySelector('#up');
+addEventListener('scroll', () => {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  bar.style.width = (max > 0 ? scrollY / max * 100 : 0) + '%';
+  up.classList.toggle('show', scrollY > 700);
+}, { passive: true });
+up.addEventListener('click', () => scrollTo({ top: 0 }));
+</script>
+</body>
+</html>
