@@ -1,3 +1,6 @@
+
+Entre cuentos wiki
+ · HTML
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -6,12 +9,17 @@
 <title>Entre Cuentos | Expo Diseño 2026</title>
 <meta name="description" content="Entre Cuentos: una wiki visual e interactiva inspirada en los relatos clásicos de los hermanos Grimm. Expo Diseño 2026, UVM Villahermosa.">
 <meta name="theme-color" content="#1B2721">
-
+<meta property="og:title" content="Entre Cuentos | Expo Diseño 2026">
+<meta property="og:description" content="Una wiki visual e interactiva inspirada en los cuentos de los hermanos Grimm.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📖</text></svg>">
+ 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Splay Serif → Cinzel Decorative · Elegant Serif → Cormorant Garamond · Classic Serif → Libre Baskerville -->
 <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:wght@500;600;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
-
+ 
 <style>
 :root {
   /* Paleta del documento A7 */
@@ -30,7 +38,7 @@
   /* Textura de pergamino (ruido SVG) */
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .54 0 0 0 0 .42 0 0 0 0 .31 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-
+ 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--h) + 8px); }
 body { background: var(--parch); color: var(--coal); font: 400 15px/1.65 var(--classic); }
@@ -40,7 +48,7 @@ img { width: 100%; display: block; object-fit: cover; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .skip { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--forest); color: #fff; padding: 10px 16px; }
 .skip:focus { top: 12px; }
-
+ 
 /* Tipografía: jerarquía del documento A7 */
 h1, h2 { font-family: var(--splay); font-weight: 700; line-height: 1.15; letter-spacing: .02em; }
 h2 { font-size: clamp(28px, 4.4vw, 46px); color: var(--forest); margin-bottom: 24px; }
@@ -48,17 +56,17 @@ h3 { font-family: var(--elegant); font-weight: 700; font-size: 26px; line-height
 p { max-width: 62ch; }
 .label { font: 700 11px var(--classic); letter-spacing: .22em; text-transform: uppercase; color: var(--sepia-d); margin-bottom: 14px; }
 .dark .label, .hero .label { color: var(--gold); }
-
+ 
 /* Ornamentos de línea (line art botánico) */
 .sprig { display: block; width: 170px; height: 20px; color: var(--gold); margin: 0 0 26px; }
 .center .sprig { margin-inline: auto; }
 .frame { position: relative; border: 1px solid var(--gold); }
 .frame::after { content: ""; position: absolute; inset: 7px; border: 1px solid rgba(177,143,93,.45); pointer-events: none; }
-
+ 
 .paper { background: var(--parch) var(--grain); }
 .dark { background: var(--forest) var(--grain); color: var(--parch); }
 .dark h2, .dark h3 { color: var(--parch); }
-
+ 
 /* Menú */
 .top { height: var(--h); position: sticky; top: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; padding: 0 5%; background: var(--forest); border-bottom: 1px solid var(--gold); }
 .brand { display: flex; align-items: center; gap: 12px; color: var(--parch); }
@@ -69,7 +77,7 @@ nav a { font: 400 13px var(--classic); color: var(--parch); padding: 8px 14px; b
 nav a:hover { color: var(--gold); }
 nav a[aria-current] { background: rgba(177,143,93,.22); color: var(--gold); }
 .burger { display: none; width: 44px; height: 44px; background: none; border: 1px solid var(--gold); border-radius: 6px; font-size: 22px; color: var(--gold); cursor: pointer; }
-
+ 
 /* Portada */
 .hero { min-height: 680px; display: grid; place-items: center; text-align: center; color: var(--parch); padding: 70px 24px;
   background: linear-gradient(rgba(27,39,33,.35), rgba(27,39,33,.88)), url("https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1800&q=80") center/cover; }
@@ -77,30 +85,30 @@ nav a[aria-current] { background: rgba(177,143,93,.22); color: var(--gold); }
 .hero h1 span { display: block; color: var(--gold); }
 .hero .sub { font: 600 clamp(20px,3vw,28px) var(--elegant); letter-spacing: .3em; text-transform: uppercase; margin: 18px auto 34px; }
 .hero .sprig { margin-inline: auto; }
-
+ 
 .btn { display: inline-block; padding: 15px 34px; background: var(--forest); color: var(--parch); border: 1px solid var(--gold); border-radius: 4px; font: 700 12px var(--classic); letter-spacing: .16em; text-transform: uppercase; cursor: pointer; transition: background .25s, color .25s; }
 .btn:hover { background: var(--gold); color: var(--forest); }
 .btn.line { background: transparent; color: var(--sepia-d); border-color: var(--sepia); padding: 11px 20px; font-size: 11px; }
 .btn.line:hover { background: var(--sepia); color: #fff; }
 .dark .btn { background: var(--gold); color: var(--forest); }
 .dark .btn:hover { background: var(--parch); }
-
+ 
 .sec { padding: 96px 7%; }
 .center { text-align: center; }
 .center p { margin-inline: auto; }
 .head { margin-bottom: 52px; }
-
+ 
 /* ¿Qué es Expo Diseño? */
 .about { display: grid; grid-template-columns: 1fr 1fr; gap: 6%; align-items: center; background: var(--white) var(--grain); }
 .about .media { aspect-ratio: 4/3; padding: 12px; }
 .about .media img { height: 100%; }
-
+ 
 /* ¿Por qué Entre Cuentos? */
 .why { display: grid; grid-template-columns: 1fr 1fr; padding: 0; }
 .why-img { min-height: 440px; background: url("https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1000&q=80") center/cover; }
 .why-copy { padding: 80px 8%; align-self: center; }
 .why-copy p { margin-bottom: 16px; color: rgba(245,234,212,.9); }
-
+ 
 /* Cuentos */
 .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
 .card { background: var(--parch) var(--grain); color: var(--coal); border: 1px solid var(--gold); display: flex; flex-direction: column; padding: 10px; }
@@ -109,14 +117,14 @@ nav a[aria-current] { background: rgba(177,143,93,.22); color: var(--gold); }
 .dark .card h3 { color: var(--forest); }
 .card p { font-size: 13.5px; flex: 1; margin-bottom: 18px; }
 .more { text-align: center; margin-top: 46px; }
-
+ 
 /* Portafolio */
 .work { margin: 0; }
 .work img { height: 260px; border: 1px solid var(--gold); padding: 6px; background: var(--white); }
 .work figcaption { padding-top: 16px; }
 .work small { font: 700 11px var(--classic); letter-spacing: .14em; color: var(--sepia-d); text-transform: uppercase; }
 .work p { font-size: 13.5px; }
-
+ 
 /* Redes */
 .social { background: var(--white) var(--grain); }
 .post { border: 1px solid var(--gold); padding: 10px; background: var(--parch); }
@@ -124,7 +132,7 @@ nav a[aria-current] { background: rgba(177,143,93,.22); color: var(--gold); }
 .post .meta { font: 700 11px var(--classic); letter-spacing: .14em; text-transform: uppercase; color: var(--sepia-d); padding: 16px 4px 4px; }
 .post h3 { padding: 0 4px; font-size: 24px; }
 .post p { font-size: 13.5px; padding: 0 4px 10px; }
-
+ 
 /* Contacto */
 .contact { display: grid; grid-template-columns: .9fr 1.1fr; gap: 8%; }
 .icons { display: flex; gap: 10px; margin-top: 28px; }
@@ -141,11 +149,56 @@ input:focus-visible, textarea:focus-visible { outline: 3px solid var(--gold); ou
 .radio input { accent-color: var(--forest); width: 18px; height: 18px; }
 form .btn { justify-self: start; }
 #msg { color: var(--forest); font-size: 14px; min-height: 1.6em; }
-
+ 
 footer { background: var(--forest); color: rgba(245,234,212,.85); border-top: 1px solid var(--gold); padding: 34px 7%; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 12px; }
 footer strong { font: 700 18px var(--splay); color: var(--gold); }
 footer a { color: var(--gold); }
-
+ 
+/* ---- Extras ---- */
+#bar { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: var(--gold); z-index: 60; }
+.hero { position: relative; overflow: hidden; }
+.hero > div { position: relative; }
+.hero > div > * { animation: rise .9s cubic-bezier(.2,.7,.2,1) both; }
+.hero > div > :nth-child(2) { animation-delay: .12s; } .hero > div > :nth-child(3) { animation-delay: .24s; }
+.hero > div > :nth-child(4) { animation-delay: .34s; } .hero > div > :nth-child(5) { animation-delay: .46s; }
+@keyframes rise { from { opacity: 0; transform: translateY(22px); } }
+.corner { position: absolute; width: clamp(56px, 8vw, 96px); aspect-ratio: 1; color: var(--gold); opacity: .85; }
+.c1 { top: 16px; left: 16px; } .c2 { top: 16px; right: 16px; transform: scaleX(-1); }
+.c3 { bottom: 16px; left: 16px; transform: scaleY(-1); } .c4 { bottom: 16px; right: 16px; transform: scale(-1); }
+ 
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--forest); border-bottom: 1px solid var(--gold); text-align: center; }
+.stats div { padding: 30px 16px; border-right: 1px solid rgba(177,143,93,.3); }
+.stats div:last-child { border: 0; }
+.stats b { display: block; font: 700 clamp(26px, 3.4vw, 38px) var(--splay); color: var(--gold); }
+.stats span { font-size: 12px; color: rgba(245,234,212,.88); }
+ 
+.search { display: flex; justify-content: center; margin-top: 26px; }
+.search input { width: min(420px, 100%); border: 1px solid var(--gold); background: var(--parch); padding: 13px 16px; font: 16px var(--classic); color: var(--coal); border-radius: 3px; }
+#count { font-size: 13px; margin-top: 12px; color: rgba(245,234,212,.88); }
+.card.hide { display: none; }
+.card button.btn { margin-bottom: 10px; }
+ 
+dialog { border: 1px solid var(--gold); background: var(--parch) var(--grain); color: var(--coal); width: min(560px, calc(100% - 32px)); margin: auto; padding: 42px 34px 32px; }
+dialog::backdrop { background: rgba(27,39,33,.84); }
+dialog[open] { animation: rise .3s ease-out; }
+dialog h3 { font-size: 34px; }
+dialog dl { margin: 18px 0 26px; display: grid; grid-template-columns: auto 1fr; gap: 10px 18px; font-size: 14px; }
+dialog dt { font: 700 11px var(--classic); letter-spacing: .14em; text-transform: uppercase; color: var(--sepia-d); padding-top: 3px; }
+.x { position: absolute; top: 6px; right: 8px; width: 44px; height: 44px; border: 0; background: none; font-size: 28px; color: var(--forest); cursor: pointer; }
+ 
+.faq { max-width: 760px; margin: 0 auto; }
+details { border-bottom: 1px solid var(--gold); }
+summary { cursor: pointer; list-style: none; padding: 20px 44px 20px 4px; font: 600 22px var(--elegant); color: var(--forest); position: relative; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; position: absolute; right: 8px; top: 14px; font-size: 28px; color: var(--gold); }
+details[open] summary::after { content: "–"; }
+details p { padding: 0 4px 22px; font-size: 14px; }
+ 
+#up { position: fixed; right: 18px; bottom: 18px; width: 46px; height: 46px; border-radius: 50%; background: var(--forest); color: var(--gold); border: 1px solid var(--gold); font-size: 20px; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .25s; z-index: 40; }
+#up.show { opacity: 1; pointer-events: auto; }
+@media (max-width: 880px) { .stats { grid-template-columns: repeat(2, 1fr); } .stats div:nth-child(2) { border-right: 0; } }
+@media (prefers-reduced-motion: reduce) { .hero > div > *, dialog[open] { animation: none !important; } }
+ 
 @media (max-width: 880px) {
   .burger { display: block; }
   nav { display: none; position: absolute; top: var(--h); left: 0; right: 0; flex-direction: column; background: var(--forest); padding: 14px 5% 20px; border-bottom: 1px solid var(--gold); }
@@ -165,10 +218,11 @@ footer a { color: var(--gold); }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 </style>
 </head>
-
+ 
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
-
+<div id="bar" aria-hidden="true"></div>
+ 
 <!-- Ramita botánica reutilizable (line art) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="sprig" viewBox="0 0 170 20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
@@ -177,8 +231,12 @@ footer a { color: var(--gold); }
     <path d="M60 10c-6-8-14-8-20-3 6 6 14 6 20 3zM110 10c6-8 14-8 20-3-6 6-14 6-20 3z"/>
     <path d="M32 10c-5 6-11 7-17 3 5-6 11-7 17-3zM138 10c5 6 11 7 17 3-5-6-11-7-17-3z"/>
   </symbol>
+  <symbol id="corner" viewBox="0 0 90 90" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+    <path d="M4 86V30C4 16 16 4 30 4h56"/><path d="M14 86V34c0-11 9-20 20-20h52" opacity=".5"/>
+    <path d="M30 30c10 0 14 8 10 15-6-2-12-6-10-15zM30 30c0 10 8 14 15 10-2-6-6-12-15-10z" fill="currentColor"/>
+  </symbol>
 </svg>
-
+ 
 <header class="top">
   <a class="brand" href="#inicio" aria-label="Entre Cuentos, ir al inicio">
     <span class="mark" aria-hidden="true">ENTRE<br>CUENTOS</span>
@@ -193,10 +251,12 @@ footer a { color: var(--gold); }
     <a href="#contacto">Contacto</a>
   </nav>
 </header>
-
+ 
 <main id="main">
-
+ 
 <section class="hero" id="inicio">
+  <svg class="corner c1" aria-hidden="true"><use href="#corner"/></svg><svg class="corner c2" aria-hidden="true"><use href="#corner"/></svg>
+  <svg class="corner c3" aria-hidden="true"><use href="#corner"/></svg><svg class="corner c4" aria-hidden="true"><use href="#corner"/></svg>
   <div>
     <div class="label">Una experiencia entre historias</div>
     <h1>Entre <span>Cuentos</span></h1>
@@ -205,7 +265,14 @@ footer a { color: var(--gold); }
     <a href="#introduccion" class="btn">Explora ya</a>
   </div>
 </section>
-
+ 
+<div class="stats">
+  <div><b>1812</b><span>Primera edición de los cuentos de los Grimm</span></div>
+  <div><b>6</b><span>Clásicos por descubrir</span></div>
+  <div><b>6</b><span>Áreas en el portafolio</span></div>
+  <div><b>7.º</b><span>Semestre que organiza la expo</span></div>
+</div>
+ 
 <section class="sec about" id="introduccion">
   <div>
     <div class="label">Creatividad que cuenta historias</div>
@@ -217,7 +284,7 @@ footer a { color: var(--gold); }
     <img src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1000&q=80" alt="Bosque iluminado entre la niebla" width="1000" height="750" loading="lazy">
   </div>
 </section>
-
+ 
 <section class="sec dark why">
   <div class="why-img" role="img" aria-label="Biblioteca antigua con libros"></div>
   <div class="why-copy">
@@ -228,16 +295,18 @@ footer a { color: var(--gold); }
     <p>Hoy continúan siendo fuente de inspiración para crear nuevas historias, personajes y reinterpretaciones.</p>
   </div>
 </section>
-
+ 
 <section class="sec dark" id="cuentos">
   <div class="head center">
     <div class="label">Explora los relatos originales</div>
     <h2>Revive los clásicos</h2>
     <svg class="sprig" aria-hidden="true"><use href="#sprig"/></svg>
     <p>Conoce las historias que dieron origen a Entre Cuentos.</p>
+    <div class="search"><input type="search" id="q" placeholder="Buscar un cuento…" aria-label="Buscar un cuento" aria-controls="cuentos-grid"></div>
+    <div id="count" role="status" aria-live="polite"></div>
   </div>
-
-  <div class="grid">
+ 
+  <div class="grid" id="cuentos-grid">
     <article class="card">
       <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=700&q=80" alt="Bosque encantado" width="700" height="600" loading="lazy">
       <div><h3>La Bella Durmiente</h3>
@@ -275,10 +344,10 @@ footer a { color: var(--gold); }
       <a class="btn line" href="https://drive.google.com/drive/folders/1yC45oHP_wcAV3M6TzxEJzGehF3pG0WkI?usp=sharing" target="_blank" rel="noopener noreferrer">Descarga el PDF<span class="sr-only"> de El Lobo y los Siete Cabritos (pestaña nueva)</span></a></div>
     </article>
   </div>
-
+ 
   <div class="more"><a class="btn" href="https://drive.google.com/drive/folders/1yC45oHP_wcAV3M6TzxEJzGehF3pG0WkI?usp=sharing" target="_blank" rel="noopener noreferrer">Ver más recursos<span class="sr-only"> (pestaña nueva)</span></a></div>
 </section>
-
+ 
 <section class="sec paper" id="portafolio">
   <div class="head">
     <div class="label">Ideas hechas diseño</div>
@@ -301,7 +370,7 @@ footer a { color: var(--gold); }
       <figcaption><small>06 · Tercer semestre</small><h3>Diseño de imágenes vectoriales</h3><p>Formas, color y síntesis visual.</p></figcaption></figure>
   </div>
 </section>
-
+ 
 <section class="sec social" id="redes">
   <div class="head center">
     <div class="label">Sigue el recorrido</div>
@@ -321,7 +390,21 @@ footer a { color: var(--gold); }
       <p>Los relatos clásicos continúan inspirando nuevas formas de contar y comunicar.</p></article>
   </div>
 </section>
-
+ 
+<section class="sec social" id="faq">
+  <div class="head center">
+    <div class="label">Antes de escribirnos</div>
+    <h2>Preguntas frecuentes</h2>
+    <svg class="sprig" aria-hidden="true"><use href="#sprig"/></svg>
+  </div>
+  <div class="faq">
+    <details><summary>¿Qué es Entre Cuentos?</summary><p>Una wiki visual e interactiva inspirada en los relatos clásicos de los hermanos Grimm, pensada para acercar al público general al mundo de los cuentos.</p></details>
+    <details><summary>¿Quién organiza Expo Diseño?</summary><p>Estudiantes de 7.º semestre de Diseño, con el talento de distintas generaciones de la carrera.</p></details>
+    <details><summary>¿Dónde descargo los cuentos?</summary><p>En cada tarjeta de «Revive los clásicos» está el botón «Descarga el PDF», que lleva a la carpeta de recursos.</p></details>
+    <details><summary>¿Cómo envío una consulta?</summary><p>Con el formulario de contacto: elige el tipo de consulta, escribe tu mensaje y envíalo.</p></details>
+  </div>
+</section>
+ 
 <section class="sec paper contact" id="contacto">
   <div>
     <div class="label">Estamos para escucharte</div>
@@ -337,7 +420,7 @@ footer a { color: var(--gold); }
       <a href="#redes" aria-label="TikTok">♪</a>
     </div>
   </div>
-
+ 
   <form id="form">
     <div class="f"><label for="nombre">Nombre *</label><input type="text" id="nombre" name="nombre" autocomplete="given-name" required></div>
     <div class="f"><label for="apellido">Apellidos *</label><input type="text" id="apellido" name="apellido" autocomplete="family-name" required></div>
@@ -353,15 +436,25 @@ footer a { color: var(--gold); }
     <div id="msg" role="status" aria-live="polite"></div>
   </form>
 </section>
-
+ 
 </main>
-
+ 
 <footer>
   <strong>Entre Cuentos</strong>
   <span>© 2026 Entre Cuentos. Todos los derechos reservados.</span>
   <a href="#inicio">Volver arriba ↑</a>
 </footer>
-
+ 
+<dialog id="dlg" aria-labelledby="dt">
+  <button class="x" aria-label="Cerrar">×</button>
+  <div class="label">Ficha del cuento</div>
+  <h3 id="dt"></h3>
+  <p id="dd"></p>
+  <dl><dt>Título original</dt><dd id="d1"></dd><dt>Personajes</dt><dd id="d2"></dd><dt>Símbolos</dt><dd id="d3"></dd></dl>
+  <a class="btn" href="https://drive.google.com/drive/folders/1yC45oHP_wcAV3M6TzxEJzGehF3pG0WkI?usp=sharing" target="_blank" rel="noopener noreferrer">Descarga el PDF<span class="sr-only"> (pestaña nueva)</span></a>
+</dialog>
+<button id="up" aria-label="Volver arriba">↑</button>
+ 
 <script>
 // Menú responsive
 const burger = document.querySelector('.burger');
@@ -375,7 +468,7 @@ function setMenu(open) {
 burger.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
 nav.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
-
+ 
 // Marca la sección visible en el menú
 const links = [...nav.querySelectorAll('a')];
 const sections = ['inicio', 'cuentos', 'portafolio', 'redes', 'contacto'].map(id => document.getElementById(id));
@@ -385,7 +478,7 @@ const io = new IntersectionObserver(entries => {
   });
 }, { rootMargin: '-45% 0px -50% 0px' });
 sections.forEach(s => io.observe(s));
-
+ 
 // Formulario (demostración)
 document.querySelector('#form').addEventListener('submit', e => {
   e.preventDefault();
@@ -393,7 +486,57 @@ document.querySelector('#form').addEventListener('submit', e => {
   document.querySelector('#msg').textContent = `¡Gracias por escribirnos, ${f.nombre.value.trim()}! Tu mensaje quedó registrado en esta demostración.`;
   f.reset();
 });
+ 
+// Progreso de lectura y botón de subir
+const bar = document.querySelector('#bar'), up = document.querySelector('#up');
+addEventListener('scroll', () => {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  bar.style.width = (max > 0 ? scrollY / max * 100 : 0) + '%';
+  up.classList.toggle('show', scrollY > 700);
+}, { passive: true });
+up.addEventListener('click', () => scrollTo({ top: 0 }));
+ 
+// Buscador de cuentos
+const cards = [...document.querySelectorAll('.card')];
+const count = document.querySelector('#count');
+const norm = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+document.querySelector('#q').addEventListener('input', e => {
+  const v = norm(e.target.value.trim());
+  let n = 0;
+  cards.forEach(c => { const ok = norm(c.textContent).includes(v); c.classList.toggle('hide', !ok); n += ok; });
+  count.textContent = !v ? '' : n ? `${n} de ${cards.length} cuentos` : 'No encontramos cuentos con ese nombre.';
+});
+ 
+// Ficha de cada cuento
+const info = {
+  'La Bella Durmiente': ['Dornröschen', 'La princesa, las hadas invitadas y el príncipe', 'La rosa, el sueño y el paso del tiempo'],
+  'La Cenicienta': ['Aschenputtel', 'Cenicienta, la madrastra, las hermanastras y el príncipe', 'Las cenizas, el avellano y el zapato'],
+  'Caperucita Roja': ['Rotkäppchen', 'Caperucita, el lobo, la abuela y el cazador', 'La capa roja, el bosque y el camino'],
+  'Hansel y Gretel': ['Hänsel und Gretel', 'Los dos hermanos y la bruja de la casa de dulce', 'Las migas de pan, el bosque y la casa'],
+  'Blanca Nieves': ['Schneewittchen', 'Blanca Nieves, la reina, los siete enanos y el cazador', 'El espejo, la manzana y el contraste de colores'],
+  'El Lobo y los Siete Cabritos': ['Der Wolf und die sieben jungen Geißlein', 'La cabra, los siete cabritos y el lobo', 'La puerta, la voz y el disfraz']
+};
+const dlg = document.querySelector('#dlg');
+cards.forEach(card => {
+  const t = card.querySelector('h3').textContent;
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'btn line'; b.textContent = 'Ficha del cuento';
+  b.addEventListener('click', () => {
+    const [orig, pers, simb] = info[t] || ['', '', ''];
+    dlg.querySelector('#dt').textContent = t;
+    dlg.querySelector('#dd').textContent = card.querySelector('p').textContent;
+    dlg.querySelector('#d1').textContent = orig;
+    dlg.querySelector('#d2').textContent = pers;
+    dlg.querySelector('#d3').textContent = simb;
+    dlg.showModal();
+  });
+  card.querySelector('a.btn').before(b);
+});
+dlg.querySelector('.x').addEventListener('click', () => dlg.close());
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 </script>
 </body>
+</html>
+ 
 </html>
 
