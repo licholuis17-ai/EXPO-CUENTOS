@@ -1,1367 +1,670 @@
-
-<!DOCTYPE html>
+!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Entre Cuentos | Expo Diseño 2026</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-
+<meta name="description" content="Entre Cuentos: Expo Diseño 2026. Una experiencia de diseño inspirada en los cuentos de los hermanos Grimm.">
+<meta name="theme-color" content="#203d2b">
+ 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+ 
 <style>
 :root {
-    --forest: #203d2b;
-    --forest-deep: #14291e;
-    --cream: #f6f2e9;
-    --gold: #c7a66a;
-    --ink: #242820;
-    --white: #fffdf8;
-    --serif: "Cormorant Garamond", Georgia, serif;
-    --sans: "DM Sans", Arial, sans-serif;
+  --forest: #203d2b;
+  --forest-deep: #14291e;
+  --forest-light: #456448;
+  --cream: #f6f2e9;
+  --sand: #e9e2d4;
+  --gold: #c7a66a;
+  --gold-dark: #7a6236;   /* dorado con buen contraste sobre fondos claros */
+  --ink: #242820;
+  --muted: #5b5e54;       /* texto secundario con contraste AA sobre crema */
+  --white: #fffdf8;
+  --line: #ddd5c7;
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --sans: "DM Sans", Arial, sans-serif;
+  --header-h: 78px;
 }
-
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 85px;
-}
-
+ 
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 8px); }
+ 
 body {
-    background: var(--cream);
-    color: var(--ink);
-    font-family: var(--sans);
+  background: var(--cream);
+  color: var(--ink);
+  font: 400 16px/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
 }
-
-a {
-    text-decoration: none;
-    color: inherit;
+ 
+a { color: inherit; text-decoration: none; }
+img { width: 100%; display: block; object-fit: cover; }
+ 
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+ 
+.skip-link {
+  position: absolute; left: 12px; top: -60px; z-index: 100;
+  background: var(--forest); color: #fff; padding: 10px 16px;
 }
-
-img {
-    width: 100%;
-    display: block;
-    object-fit: cover;
-}
-
-/* MENU */
-
+.skip-link:focus { top: 12px; }
+ 
+/* ---------- Menú ---------- */
 .topbar {
-    height: 78px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 6%;
-    background: var(--white);
-    position: sticky;
-    top: 0;
-    z-index: 20;
-    border-bottom: 1px solid #ddd5c7;
+  height: var(--header-h);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 6%;
+  background: var(--white);
+  position: sticky; top: 0; z-index: 20;
+  border-bottom: 1px solid var(--line);
 }
-
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    color: var(--forest);
-}
-
+ 
+.brand { display: flex; align-items: center; gap: 12px; color: var(--forest); }
+ 
 .brand-mark {
-    width: 42px;
-    height: 42px;
-    border: 1px solid var(--gold);
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-    font: bold 11px var(--serif);
-    text-align: center;
+  width: 44px; height: 44px;
+  border: 1px solid var(--gold); border-radius: 50%;
+  display: grid; place-items: center;
+  font: 700 10px/1.1 var(--serif); text-align: center;
 }
-
-.brand-name {
-    font: bold 25px var(--serif);
-}
-
+ 
+.brand-name { font: 700 25px/1 var(--serif); }
 .brand-name span {
-    display: block;
-    font: 8px var(--sans);
-    letter-spacing: 3px;
-    text-align: center;
+  display: block; margin-top: 3px;
+  font: 500 9px var(--sans); letter-spacing: 3px; text-align: center;
 }
-
-nav {
-    display: flex;
-    gap: 30px;
-}
-
+ 
+nav { display: flex; gap: 30px; }
 nav a {
-    font-size: 11px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: #55594f;
+  font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+  color: #4a4e44; padding: 8px 0;
+  border-bottom: 1px solid transparent;
+  transition: color .2s, border-color .2s;
 }
-
-nav a:hover {
-    color: var(--gold);
-}
-
+nav a:hover { color: var(--gold-dark); border-color: var(--gold); }
+ 
 .menu-toggle {
-    display: none;
-    background: none;
-    border: none;
-    font-size: 25px;
-    cursor: pointer;
+  display: none; background: none; border: none;
+  font-size: 26px; line-height: 1; cursor: pointer;
+  width: 44px; height: 44px; color: var(--forest);
 }
-
-/* PORTADA */
-
+ 
+/* ---------- Portada ---------- */
 .hero {
-    min-height: 690px;
-    display: grid;
-    place-items: center;
-    text-align: center;
-    color: white;
-    position: relative;
-
-    background:
-    linear-gradient(rgba(9,31,20,.35), rgba(8,29,18,.85)),
-    url("https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=2200&q=90")
-    center/cover;
+  min-height: 690px;
+  display: grid; place-items: center; text-align: center;
+  color: #fff; position: relative;
+  background:
+    linear-gradient(rgba(9,31,20,.4), rgba(8,29,18,.88)),
+    url("https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1800&q=80") center/cover;
 }
-
-.hero::before {
-    content: "";
-    position: absolute;
-    inset: 18px;
-    border: 1px solid var(--gold);
-}
-
-.hero-content {
-    position: relative;
-    max-width: 850px;
-    padding: 70px 20px;
-}
-
-.eyebrow {
-    color: var(--gold);
-    text-transform: uppercase;
-    letter-spacing: 5px;
-    font-size: 11px;
-}
-
+.hero::before { content: ""; position: absolute; inset: 18px; border: 1px solid var(--gold); pointer-events: none; }
+.hero-content { position: relative; max-width: 850px; padding: 70px 20px; }
+ 
+.eyebrow { color: var(--gold); text-transform: uppercase; letter-spacing: 4px; font-size: 12px; font-weight: 500; }
 .hero h1 {
-    font: 600 clamp(75px, 12vw, 150px)/.8 var(--serif);
-    margin: 35px 0;
-    letter-spacing: -7px;
+  font: 600 clamp(72px, 12vw, 150px)/.9 var(--serif);
+  margin: 30px 0; letter-spacing: -4px;
 }
-
-.hero h1 span {
-    display: block;
-    font-size: .6em;
-    margin-top: 15px;
-}
-
-.hero p {
-    letter-spacing: 5px;
-    text-transform: uppercase;
-    font-size: 13px;
-    margin: 35px 0;
-}
-
+.hero h1 span { display: block; font-size: .6em; margin-top: 12px; }
+.hero p { letter-spacing: 5px; text-transform: uppercase; font-size: 14px; margin: 30px 0; }
+ 
 .btn {
-    display: inline-block;
-    padding: 15px 28px;
-    background: var(--forest);
-    border: 1px solid var(--gold);
-    color: white;
-    font-size: 10px;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    cursor: pointer;
-    transition: .3s;
+  display: inline-block; padding: 16px 30px;
+  background: var(--forest); border: 1px solid var(--gold);
+  color: #fff; font: 500 12px var(--sans);
+  text-transform: uppercase; letter-spacing: 2px;
+  cursor: pointer; transition: background .25s, transform .25s;
 }
-
-.btn:hover {
-    background: #456448;
-    transform: translateY(-3px);
-}
-
-/* SECCIONES */
-
-.section {
-    padding: 100px 7%;
-}
-
-.section-heading {
-    max-width: 700px;
-    margin: 0 auto 55px;
-    text-align: center;
-}
-
-h2 {
-    font: 500 clamp(42px, 6vw, 68px)/1 var(--serif);
-    color: var(--forest);
-    margin: 18px 0;
-}
-
-.section-heading p {
-    color: #77786d;
-    font-size: 13px;
-    line-height: 1.9;
-}
-
-.ornament {
-    width: 70px;
-    height: 1px;
-    background: var(--gold);
-    margin: 25px 0;
-}
-
-/* INTRODUCCION */
-
-.intro {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    background: var(--white);
-}
-
-.intro-copy {
-    padding: 90px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-}
-
-.intro-copy p {
-    color: #686b60;
-    line-height: 1.9;
-    font-size: 13px;
-}
-
+.btn:hover { background: var(--forest-light); transform: translateY(-2px); }
+ 
+/* ---------- Secciones ---------- */
+.section { padding: 100px 7%; }
+.section-heading { max-width: 700px; margin: 0 auto 55px; text-align: center; }
+ 
+h2 { font: 500 clamp(40px, 6vw, 66px)/1.05 var(--serif); color: var(--forest); margin: 16px 0; }
+.section-heading p, .contact-copy p, .intro-copy p { color: var(--muted); font-size: 16px; line-height: 1.8; }
+.eyebrow.dark { color: var(--gold-dark); }
+.ornament { width: 70px; height: 1px; background: var(--gold); margin: 25px 0; }
+ 
+/* Introducción */
+.intro { display: grid; grid-template-columns: 1fr 1fr; background: var(--white); }
+.intro-copy { padding: 90px 7%; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+.intro-copy .btn { margin-top: 25px; }
 .intro-image {
-    min-height: 480px;
-    background: url("https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1200&q=85") center/cover;
+  min-height: 480px;
+  background: url("https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1000&q=80") center/cover;
 }
-
-/* POR QUE ENTRE CUENTOS */
-
-.why {
-    background: var(--forest);
-    color: white;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8%;
-    align-items: center;
-}
-
-.why h2 {
-    color: var(--cream);
-}
-
-.why p {
-    color: rgba(255,255,255,.75);
-    line-height: 1.9;
-    font-size: 13px;
-    margin-bottom: 15px;
-}
-
+ 
+/* Por qué */
+.why { background: var(--forest); color: #fff; display: grid; grid-template-columns: 1fr 1fr; gap: 8%; align-items: center; }
+.why h2 { color: var(--cream); }
+.why p { color: rgba(255,255,255,.82); line-height: 1.8; margin-bottom: 15px; }
 .why-image {
-    min-height: 390px;
-    background: url("https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1200&q=85") center/cover;
+  min-height: 390px;
+  background: url("https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1000&q=80") center/cover;
 }
-
-/* CUENTOS */
-
-.story-grid {
-    display: grid;
-    grid-template-columns: repeat(3,1fr);
-    gap: 26px;
-}
-
-.story-card {
-    background: var(--white);
-    border: 1px solid #e1dacd;
-    transition: .3s;
-}
-
-.story-card:hover {
-    transform: translateY(-7px);
-    box-shadow: 0 18px 55px rgba(17,31,21,.14);
-}
-
-.story-card img {
-    height: 330px;
-}
-
-.story-copy {
-    padding: 23px;
-}
-
-.story-copy h3 {
-    font: 600 29px var(--serif);
-    color: var(--forest);
-    margin-bottom: 10px;
-}
-
-.story-copy p {
-    color: #77786d;
-    font-size: 12px;
-    line-height: 1.8;
-    min-height: 65px;
-}
-
+ 
+/* Cuentos */
+.story-grid, .portfolio-grid, .social-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+ 
+.story-card { background: var(--white); border: 1px solid #e1dacd; display: flex; flex-direction: column; transition: transform .3s, box-shadow .3s; }
+.story-card:hover { transform: translateY(-6px); box-shadow: 0 18px 50px rgba(17,31,21,.14); }
+.story-card img { height: 300px; }
+.story-copy { padding: 24px; display: flex; flex-direction: column; flex: 1; align-items: flex-start; }
+.story-copy h3 { font: 600 29px/1.1 var(--serif); color: var(--forest); margin-bottom: 10px; }
+.story-copy p { color: var(--muted); font-size: 15px; line-height: 1.7; flex: 1; }
+ 
 .text-link {
-    border: none;
-    background: none;
-    padding-top: 15px;
-    color: #826c45;
-    text-transform: uppercase;
-    font-size: 10px;
-    letter-spacing: 2px;
-    cursor: pointer;
+  border: none; background: none; margin-top: 16px; padding: 8px 0;
+  color: var(--gold-dark); font: 600 12px var(--sans);
+  text-transform: uppercase; letter-spacing: 2px; cursor: pointer;
 }
-
-.more-stories {
-    text-align: center;
-    margin-top: 40px;
-}
-
-/* PORTAFOLIO */
-
-.portfolio {
-    background: var(--forest);
-}
-
-.portfolio h2 {
-    color: var(--cream);
-}
-
-.portfolio .section-heading p {
-    color: rgba(255,255,255,.7);
-}
-
-.portfolio-grid {
-    display: grid;
-    grid-template-columns: repeat(3,1fr);
-    gap: 22px;
-}
-
-.project {
-    position: relative;
-    overflow: hidden;
-    background: #182e20;
-    color: white;
-    min-height: 340px;
-}
-
-.project img {
-    height: 340px;
-    opacity: .82;
-    transition: .5s;
-}
-
-.project:hover img {
-    transform: scale(1.06);
-    opacity: .55;
-}
-
+.text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+ 
+.more-stories { text-align: center; margin-top: 40px; }
+ 
+/* Portafolio */
+.portfolio { background: var(--forest); }
+.portfolio h2 { color: var(--cream); }
+.portfolio .section-heading p { color: rgba(255,255,255,.78); }
+.portfolio-grid { gap: 22px; }
+ 
+.project { position: relative; overflow: hidden; background: #182e20; color: #fff; min-height: 340px; }
+.project img { height: 340px; opacity: .82; transition: transform .5s, opacity .5s; }
+.project:hover img { transform: scale(1.05); opacity: .6; }
 .project-info {
-    position: absolute;
-    bottom: 0;
-    width: 100%;
-    padding: 50px 22px 23px;
-    background: linear-gradient(transparent, rgba(8,20,13,.95));
+  position: absolute; bottom: 0; width: 100%;
+  padding: 50px 22px 23px;
+  background: linear-gradient(transparent, rgba(8,20,13,.95));
 }
-
-.project-info small {
-    color: var(--gold);
-    font-size: 9px;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-}
-
-.project-info h3 {
-    font: 600 29px var(--serif);
-    margin: 8px 0;
-}
-
-.project-info p {
-    font-size: 11px;
-    color: rgba(255,255,255,.8);
-}
-
-/* REDES */
-
-.social {
-    background: #e9e2d4;
-}
-
-.social-grid {
-    display: grid;
-    grid-template-columns: repeat(3,1fr);
-    gap: 24px;
-}
-
-.post {
-    background: var(--white);
-    padding: 13px;
-    border: 1px solid #ded6c7;
-}
-
-.post img {
-    height: 220px;
-}
-
-.post-meta {
-    display: flex;
-    justify-content: space-between;
-    color: #8c7854;
-    font-size: 10px;
-    padding: 15px 4px 5px;
-    text-transform: uppercase;
-}
-
-.post h3 {
-    font: 600 25px var(--serif);
-    color: var(--forest);
-    margin: 8px 4px;
-}
-
-.post p {
-    font-size: 12px;
-    color: #77786d;
-    line-height: 1.7;
-    margin: 0 4px 12px;
-}
-
-/* CONTACTO */
-
-.contact {
-    display: grid;
-    grid-template-columns: .9fr 1.1fr;
-    gap: 9%;
-}
-
-.contact-copy p {
-    color: #77786d;
-    line-height: 1.9;
-    font-size: 13px;
-}
-
-.social-links {
-    display: flex;
-    gap: 10px;
-    margin-top: 27px;
-}
-
+.project-info small { color: var(--gold); font-size: 12px; text-transform: uppercase; letter-spacing: 2px; }
+.project-info h3 { font: 600 29px/1.1 var(--serif); margin: 8px 0; }
+.project-info p { font-size: 14px; color: rgba(255,255,255,.88); }
+ 
+/* Redes */
+.social { background: var(--sand); }
+.post { background: var(--white); padding: 13px; border: 1px solid #ded6c7; }
+.post img { height: 220px; }
+.post-meta { display: flex; justify-content: space-between; color: var(--gold-dark); font-size: 12px; padding: 15px 4px 5px; text-transform: uppercase; letter-spacing: 1px; }
+.post h3 { font: 600 25px/1.15 var(--serif); color: var(--forest); margin: 8px 4px; }
+.post p { font-size: 15px; color: var(--muted); line-height: 1.7; margin: 0 4px 12px; }
+ 
+/* Contacto */
+.contact { display: grid; grid-template-columns: .9fr 1.1fr; gap: 9%; }
+.social-links { display: flex; gap: 10px; margin-top: 27px; }
 .social-links a {
-    width: 36px;
-    height: 36px;
-    border: 1px solid #b7aa90;
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-    color: var(--forest);
+  width: 44px; height: 44px; border: 1px solid #a89b80; border-radius: 50%;
+  display: grid; place-items: center; color: var(--forest);
+  transition: background .2s, color .2s;
 }
-
-form {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-}
-
-.field {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.field.full {
-    grid-column: 1/-1;
-}
-
-label {
-    font-size: 10px;
-    color: #62675c;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-}
-
+.social-links a:hover { background: var(--forest); color: #fff; }
+ 
+form { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-content: start; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field.full { grid-column: 1 / -1; }
+label { font-size: 12px; color: #4f5449; text-transform: uppercase; letter-spacing: 2px; }
+ 
 input, textarea, select {
-    width: 100%;
-    border: none;
-    border-bottom: 1px solid #cfc7b8;
-    background: transparent;
-    padding: 12px 2px;
-    outline: none;
-    font-size: 12px;
+  width: 100%; border: none; border-bottom: 1px solid #a89b80;
+  background: transparent; padding: 12px 2px;
+  font: inherit; font-size: 16px; color: var(--ink); border-radius: 0;
 }
-
-textarea {
-    min-height: 110px;
-    resize: vertical;
-}
-
-form .btn {
-    grid-column: 1/-1;
-    justify-self: start;
-}
-
-#form-message {
-    grid-column: 1/-1;
-    color: var(--forest);
-    font-size: 12px;
-}
-
-/* FOOTER */
-
+input:focus-visible, textarea:focus-visible, select:focus-visible { outline: none; border-bottom: 2px solid var(--forest); }
+textarea { min-height: 120px; resize: vertical; }
+ 
+form .btn { grid-column: 1 / -1; justify-self: start; }
+#form-message { grid-column: 1 / -1; color: var(--forest); font-size: 15px; min-height: 1.6em; }
+ 
+/* Pie de página */
 footer {
-    background: var(--forest-deep);
-    color: rgba(255,255,255,.7);
-    padding: 35px 7%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 10px;
+  background: var(--forest-deep); color: rgba(255,255,255,.8);
+  padding: 35px 7%; display: flex; justify-content: space-between; align-items: center;
+  gap: 16px; font-size: 13px;
 }
-
-footer strong {
-    color: var(--gold);
-    font: 600 23px var(--serif);
-}
-
-.back-top {
-    color: var(--gold);
-}
-
-/* VENTANA DE CUENTOS */
-
+footer strong { color: var(--gold); font: 600 24px var(--serif); }
+.back-top { color: var(--gold); }
+ 
+/* Ventana de cuentos (<dialog> nativo) */
 .modal {
-    position: fixed;
-    inset: 0;
-    z-index: 50;
-    display: none;
-    place-items: center;
-    background: rgba(8,20,13,.78);
-    padding: 20px;
+  border: none; padding: 0; background: var(--cream);
+  width: min(500px, calc(100% - 40px)); margin: auto;
 }
-
-.modal.open {
-    display: grid;
-}
-
-.modal-box {
-    background: var(--cream);
-    max-width: 500px;
-    width: 100%;
-    padding: 42px;
-    position: relative;
-    text-align: center;
-}
-
-.modal-box h3 {
-    font: 600 38px var(--serif);
-    color: var(--forest);
-    margin: 15px 0;
-}
-
-.modal-box p {
-    color: #77786d;
-    line-height: 1.8;
-    font-size: 13px;
-    margin-bottom: 25px;
-}
-
+.modal::backdrop { background: rgba(8,20,13,.78); }
+.modal[open] { animation: pop .25s ease-out; }
+@keyframes pop { from { opacity: 0; transform: translateY(12px); } }
+ 
+.modal-box { padding: 42px; position: relative; text-align: center; }
+.modal-box h3 { font: 600 38px/1.1 var(--serif); color: var(--forest); margin: 15px 0; }
+.modal-box p { color: var(--muted); line-height: 1.8; margin-bottom: 25px; }
 .close-modal {
-    position: absolute;
-    top: 12px;
-    right: 17px;
-    border: none;
-    background: none;
-    font-size: 25px;
-    cursor: pointer;
+  position: absolute; top: 8px; right: 10px; width: 44px; height: 44px;
+  border: none; background: none; font-size: 28px; cursor: pointer; color: var(--forest);
 }
-
-/* RESPONSIVE */
-
-@media(max-width:850px) {
-
-    .menu-toggle {
-        display: block;
-    }
-
-    nav {
-        display: none;
-        position: absolute;
-        top: 78px;
-        left: 0;
-        right: 0;
-        padding: 25px;
-        background: var(--white);
-        flex-direction: column;
-    }
-
-    nav.open {
-        display: flex;
-    }
-
-    .intro,
-    .why,
-    .contact {
-        grid-template-columns: 1fr;
-    }
-
-    .intro-copy {
-        padding: 50px;
-    }
-
-    .story-grid,
-    .portfolio-grid,
-    .social-grid {
-        grid-template-columns: repeat(2,1fr);
-    }
+ 
+/* ---------- Responsive ---------- */
+@media (max-width: 850px) {
+  .menu-toggle { display: block; }
+  nav {
+    display: none; position: absolute; top: var(--header-h); left: 0; right: 0;
+    padding: 20px 6% 25px; gap: 6px;
+    background: var(--white); border-bottom: 1px solid var(--line);
+    flex-direction: column;
+  }
+  nav.open { display: flex; }
+  nav a { padding: 12px 0; }
+ 
+  .intro, .why, .contact { grid-template-columns: 1fr; }
+  .intro-copy { padding: 60px 7%; }
+  .story-grid, .portfolio-grid, .social-grid { grid-template-columns: repeat(2, 1fr); }
 }
-
-@media(max-width:560px) {
-
-    .hero {
-        min-height: 600px;
-    }
-
-    .hero h1 {
-        font-size: 80px;
-    }
-
-    .section {
-        padding: 70px 6%;
-    }
-
-    .story-grid,
-    .portfolio-grid,
-    .social-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .story-card img {
-        height: 350px;
-    }
-
-    form {
-        grid-template-columns: 1fr;
-    }
-
-    .field.full,
-    form .btn,
-    #form-message {
-        grid-column: 1;
-    }
-
-    footer {
-        flex-direction: column;
-        text-align: center;
-        gap: 18px;
-    }
+ 
+@media (max-width: 560px) {
+  .hero { min-height: 600px; }
+  .hero h1 { letter-spacing: -2px; }
+  .section { padding: 70px 6%; }
+  .story-grid, .portfolio-grid, .social-grid, form { grid-template-columns: 1fr; }
+  .story-card img { height: 260px; }
+  .modal-box { padding: 38px 24px 30px; }
+  footer { flex-direction: column; text-align: center; }
+}
+ 
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 </style>
 </head>
-
+ 
 <body>
-
-<!-- MENU PRINCIPAL -->
-
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+ 
 <header class="topbar">
-
-    <a class="brand" href="#inicio">
-        <div class="brand-mark">ENTRE<br>CUENTOS</div>
-        <div class="brand-name">
-            Entre Cuentos
-            <span>Expo Diseño 2026</span>
-        </div>
-    </a>
-
-    <button class="menu-toggle" aria-label="Abrir menú">☰</button>
-
-    <nav id="main-nav">
-        <a href="#inicio">Inicio</a>
-        <a href="#cuentos">Cuentos</a>
-        <a href="#redes">Redes</a>
-        <a href="#contacto">Contacto</a>
-        <a href="#portafolio">Portafolio</a>
-    </nav>
-
+  <a class="brand" href="#inicio" aria-label="Entre Cuentos, ir al inicio">
+    <div class="brand-mark" aria-hidden="true">ENTRE<br>CUENTOS</div>
+    <div class="brand-name">Entre Cuentos<span>Expo Diseño 2026</span></div>
+  </a>
+ 
+  <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-nav">☰</button>
+ 
+  <nav id="main-nav" aria-label="Principal">
+    <a href="#inicio">Inicio</a>
+    <a href="#cuentos">Cuentos</a>
+    <a href="#portafolio">Portafolio</a>
+    <a href="#redes">Redes</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
 </header>
-
-<main>
-
-<!-- INICIO -->
-
+ 
+<main id="contenido">
+ 
 <section class="hero" id="inicio">
-
-    <div class="hero-content">
-
-        <div class="eyebrow">
-            Una experiencia entre historias
-        </div>
-
-        <h1>
-            Entre
-            <span>Cuentos</span>
-        </h1>
-
-        <p>Expo Diseño · 2026</p>
-
-        <a href="#introduccion" class="btn">
-            Explora aquí
-        </a>
-
-    </div>
-
+  <div class="hero-content">
+    <div class="eyebrow">Una experiencia entre historias</div>
+    <h1>Entre <span>Cuentos</span></h1>
+    <p>Expo Diseño · 2026</p>
+    <a href="#introduccion" class="btn">Explora aquí</a>
+  </div>
 </section>
-
-<!-- PRESENTACION -->
-
+ 
 <section class="intro" id="introduccion">
-
-    <div class="intro-copy">
-
-        <div class="eyebrow">
-            Creatividad que cuenta historias
-        </div>
-
-        <h2>¿Qué es Expo Diseño?</h2>
-
-        <div class="ornament"></div>
-
-        <p>
-            Organizado por estudiantes de 7.º semestre,
-            Entre Cuentos es una experiencia colaborativa
-            que reúne la creatividad y el talento de distintas
-            generaciones de Diseño. Cada edición presenta
-            una temática que transforma los proyectos
-            académicos en propuestas profesionales,
-            acercando el diseño al público de una forma
-            inmersiva.
-        </p>
-
-        <a href="#cuentos" class="btn" style="margin-top:25px;align-self:flex-start">
-            Descubrir los cuentos
-        </a>
-
-    </div>
-
-    <div class="intro-image"></div>
-
+  <div class="intro-copy">
+    <div class="eyebrow dark">Creatividad que cuenta historias</div>
+    <h2>¿Qué es Expo Diseño?</h2>
+    <div class="ornament"></div>
+    <p>
+      Organizado por estudiantes de 7.º semestre, Entre Cuentos es una experiencia
+      colaborativa que reúne la creatividad y el talento de distintas generaciones
+      de Diseño. Cada edición presenta una temática que transforma los proyectos
+      académicos en propuestas profesionales, acercando el diseño al público de
+      una forma inmersiva.
+    </p>
+    <a href="#cuentos" class="btn">Descubrir los cuentos</a>
+  </div>
+  <div class="intro-image" role="img" aria-label="Libros y luces en un bosque"></div>
 </section>
-
-<!-- POR QUE ENTRE CUENTOS -->
-
+ 
 <section class="section why">
-
-    <div class="why-image"></div>
-
-    <div>
-
-        <div class="eyebrow">
-            El origen de la inspiración
-        </div>
-
-        <h2>¿Por qué Entre Cuentos?</h2>
-
-        <div class="ornament"></div>
-
-        <p>
-            Hace más de un siglo, los hermanos Grimm
-            llevaron al mundo una colección de relatos
-            que, con el paso del tiempo, se convertirían
-            en parte fundamental de la literatura y la
-            cultura popular. Sus cuentos han trascendido
-            generaciones y fronteras.
-        </p>
-
-        <p>
-            Hoy continúan siendo fuente de inspiración
-            para crear nuevas historias, personajes y
-            reinterpretaciones. Entre Cuentos retoma
-            ese universo para conectar la imaginación
-            con las posibilidades del diseño.
-        </p>
-
-    </div>
-
+  <div class="why-image" role="img" aria-label="Biblioteca antigua"></div>
+  <div>
+    <div class="eyebrow">El origen de la inspiración</div>
+    <h2>¿Por qué Entre Cuentos?</h2>
+    <div class="ornament"></div>
+    <p>
+      Hace más de un siglo, los hermanos Grimm llevaron al mundo una colección de
+      relatos que, con el paso del tiempo, se convertirían en parte fundamental de
+      la literatura y la cultura popular. Sus cuentos han trascendido generaciones
+      y fronteras.
+    </p>
+    <p>
+      Hoy continúan siendo fuente de inspiración para crear nuevas historias,
+      personajes y reinterpretaciones. Entre Cuentos retoma ese universo para
+      conectar la imaginación con las posibilidades del diseño.
+    </p>
+  </div>
 </section>
-
-<!-- CUENTOS -->
-
+ 
 <section class="section" id="cuentos">
-
-    <div class="section-heading">
-
-        <div class="eyebrow">Historias que siguen vivas</div>
-
-        <h2>Revive los clásicos</h2>
-
-        <p>
-            Conoce los relatos que dieron origen a Entre
-            Cuentos y descubre distintas formas de
-            interpretar sus mundos y personajes.
-        </p>
-
-    </div>
-
-    <div class="story-grid">
-
-        <article class="story-card">
-
-            <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=85" alt="Bosque de cuento">
-
-            <div class="story-copy">
-                <h3>La Bella Durmiente</h3>
-                <p>
-                    Una exploración de los orígenes y motivos
-                    simbólicos del cuento clásico de la
-                    princesa dormida y el bosque encantado.
-                </p>
-                <button class="text-link" data-story="La Bella Durmiente">
-                    Conocer la historia ↗
-                </button>
-            </div>
-
-        </article>
-
-        <article class="story-card">
-
-            <img src="https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=900&q=85" alt="Libro antiguo">
-
-            <div class="story-copy">
-                <h3>La Cenicienta</h3>
-                <p>
-                    Una interpretación de la transformación
-                    y las reinterpretaciones visuales que han
-                    definido este cuento a través de generaciones.
-                </p>
-                <button class="text-link" data-story="La Cenicienta">
-                    Conocer la historia ↗
-                </button>
-            </div>
-
-        </article>
-
-        <article class="story-card">
-
-            <img src="https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=900&q=85" alt="Camino en el bosque">
-
-            <div class="story-copy">
-                <h3>Caperucita Roja</h3>
-                <p>
-                    Un análisis del simbolismo del bosque y
-                    los personajes presentes en la construcción
-                    de este clásico relato.
-                </p>
-                <button class="text-link" data-story="Caperucita Roja">
-                    Conocer la historia ↗
-                </button>
-            </div>
-
-        </article>
-
-        <article class="story-card">
-
-            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=85" alt="Paisaje natural">
-
-            <div class="story-copy">
-                <h3>Hansel y Gretel</h3>
-                <p>
-                    Dos hermanos se enfrentan a un bosque
-                    desconocido y a una casa que esconde
-                    mucho más de lo que aparenta.
-                </p>
-                <button class="text-link" data-story="Hansel y Gretel">
-                    Conocer la historia ↗
-                </button>
-            </div>
-
-        </article>
-
-        <article class="story-card">
-
-            <img src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=900&q=85" alt="Bosque iluminado">
-
-            <div class="story-copy">
-                <h3>Blanca Nieves</h3>
-                <p>
-                    Un relato de contrastes, envidia y esperanza
-                    que ha inspirado múltiples representaciones
-                    visuales.
-                </p>
-                <button class="text-link" data-story="Blanca Nieves">
-                    Conocer la historia ↗
-                </button>
-            </div>
-
-        </article>
-
-        <article class="story-card">
-
-            <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=900&q=85" alt="Bosque misterioso">
-
-            <div class="story-copy">
-                <h3>El Lobo y los Siete Cabritos</h3>
-                <p>
-                    Una historia sobre la astucia, la confianza
-                    y las lecciones que se esconden detrás
-                    de sus personajes.
-                </p>
-                <button class="text-link" data-story="El Lobo y los Siete Cabritos">
-                    Conocer la historia ↗
-                </button>
-            </div>
-
-        </article>
-
-    </div>
-
-    <div class="more-stories">
-
-        <a class="btn"
-        href="https://drive.google.com/drive/folders/1yC45oHP_wcAV3M6TzxEJzGehF3pG0WkI?usp=sharing"
-        target="_blank">
-            Explorar recursos
-        </a>
-
-    </div>
-
-</section>
-
-<!-- PORTAFOLIO -->
-
-<section class="section portfolio" id="portafolio">
-
-    <div class="section-heading">
-
-        <div class="eyebrow">Ideas hechas diseño</div>
-
-        <h2>Portafolio</h2>
-
-        <p>
-            Una muestra del trabajo, la experimentación
-            y el aprendizaje de los estudiantes a lo largo
-            de su formación.
-        </p>
-
-    </div>
-
-    <div class="portfolio-grid">
-
-        <article class="project">
-
-            <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=900&q=85" alt="Dibujo artístico">
-
-            <div class="project-info">
-                <small>01 · Primer semestre</small>
-                <h3>Iniciación al dibujo</h3>
-                <p>El lenguaje visual comienza con el trazo.</p>
-            </div>
-
-        </article>
-
-        <article class="project">
-
-            <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=85" alt="Fotografía">
-
-            <div class="project-info">
-                <small>02 · Tercer semestre</small>
-                <h3>Fotografía</h3>
-                <p>Capturar momentos, perspectivas y detalles.</p>
-            </div>
-
-        </article>
-
-        <article class="project">
-
-            <img src="https://images.unsplash.com/photo-1618005198919-d3d4b5a92ead?auto=format&fit=crop&w=900&q=85" alt="Diseño 3D">
-
-            <div class="project-info">
-                <small>03 · Séptimo semestre</small>
-                <h3>Modelado y animación 3D</h3>
-                <p>Personajes y escenarios que cobran vida.</p>
-            </div>
-
-        </article>
-
-        <article class="project">
-
-            <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=85" alt="Diseño de señalización">
-
-            <div class="project-info">
-                <small>04 · Quinto semestre</small>
-                <h3>Señalética y señalización</h3>
-                <p>Diseño que orienta y comunica.</p>
-            </div>
-
-        </article>
-
-        <article class="project">
-
-            <img src="https://images.unsplash.com/photo-1455390582262-044c00c3a8c8?auto=format&fit=crop&w=900&q=85" alt="Herramientas de escritura">
-
-            <div class="project-info">
-                <small>05 · Tercer semestre</small>
-                <h3>Sistemas de impresión</h3>
-                <p>Del concepto al resultado impreso.</p>
-            </div>
-
-        </article>
-
-        <article class="project">
-
-            <img src="https://images.unsplash.com/photo-1545235617-9465d2a55698?auto=format&fit=crop&w=900&q=85" alt="Diseño gráfico">
-
-            <div class="project-info">
-                <small>06 · Tercer semestre</small>
-                <h3>Diseño de imágenes vectoriales</h3>
-                <p>Formas, color y síntesis visual.</p>
-            </div>
-
-        </article>
-
-    </div>
-
-</section>
-
-<!-- REDES SOCIALES -->
-
-<section class="section social" id="redes">
-
-    <div class="section-heading">
-
-        <div class="eyebrow">Sigue el recorrido</div>
-
-        <h2>Desde nuestras redes</h2>
-
-        <p>
-            Conoce un poco más de la experiencia,
-            los procesos creativos y los momentos
-            que forman parte de Expo Diseño.
-        </p>
-
-    </div>
-
-    <div class="social-grid">
-
-        <article class="post">
-
-            <img src="https://images.unsplash.com/photo-1455390582262-044c00c3a8c8?auto=format&fit=crop&w=800&q=85" alt="Libro abierto">
-
-            <div class="post-meta">
-                <span>Detrás del diseño</span>
-                <span>01</span>
-            </div>
-
-            <h3>Técnicas creativas para reinterpretar cuentos clásicos</h3>
-
-            <p>
-                La lectura y la imaginación se convierten
-                en punto de partida para nuevas propuestas visuales.
-            </p>
-
-        </article>
-
-        <article class="post">
-
-            <img src="https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=800&q=85" alt="Libros">
-
-            <div class="post-meta">
-                <span>Inspiración</span>
-                <span>02</span>
-            </div>
-
-            <h3>La estética fantástica en la exposición</h3>
-
-            <p>
-                Un recorrido por los elementos gráficos
-                que construyen el universo de Entre Cuentos.
-            </p>
-
-        </article>
-
-        <article class="post">
-
-            <img src="https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=800&q=85" alt="Bosque">
-
-            <div class="post-meta">
-                <span>Historias</span>
-                <span>03</span>
-            </div>
-
-            <h3>Explorando los cuentos de los hermanos Grimm</h3>
-
-            <p>
-                Los relatos clásicos continúan inspirando
-                nuevas formas de contar y comunicar.
-            </p>
-
-        </article>
-
-    </div>
-
-    <div class="more-stories">
-        <a href="#contacto" class="btn">Conoce más</a>
-    </div>
-
-</section>
-
-<!-- CONTACTO -->
-
-<section class="section contact" id="contacto">
-
-    <div class="contact-copy">
-
-        <div class="eyebrow">Estamos para escucharte</div>
-
-        <h2>Consultas generales</h2>
-
-        <div class="ornament"></div>
-
-        <p>
-            Si te interesan las reinterpretaciones visuales
-            de los cuentos clásicos o tienes preguntas
-            sobre nuestra exposición universitaria,
-            estaremos encantados de recibir tu consulta.
-            Nuestro equipo comparte información sobre
-            el legado de los hermanos Grimm y las técnicas
-            contemporáneas de diseño gráfico.
-        </p>
-
-        <div class="social-links">
-            <a href="#redes">f</a>
-            <a href="#redes">◎</a>
-            <a href="#redes">▶</a>
-            <a href="#redes">𝕏</a>
-            <a href="#redes">♪</a>
-        </div>
-
-    </div>
-
-    <form id="contact-form">
-
-        <div class="field">
-            <label for="nombre">Nombre *</label>
-            <input type="text" id="nombre" name="nombre"
-            placeholder="Introduce tu nombre" required>
-        </div>
-
-        <div class="field">
-            <label for="apellido">Apellidos *</label>
-            <input type="text" id="apellido" name="apellido"
-            placeholder="Introduce tus apellidos" required>
-        </div>
-
-        <div class="field full">
-            <label for="correo">Correo electrónico *</label>
-            <input type="email" id="correo" name="correo"
-            placeholder="nombre@ejemplo.com" required>
-        </div>
-
-        <div class="field full">
-            <label for="tipo">Tipo de consulta *</label>
-
-            <select id="tipo" required>
-                <option value="">Selecciona una opción</option>
-                <option>Preguntas sobre la exposición</option>
-                <option>Contenido educativo</option>
-                <option>General</option>
-            </select>
-        </div>
-
-        <div class="field full">
-            <label for="mensaje">Mensaje *</label>
-            <textarea id="mensaje" name="mensaje"
-            placeholder="Escribe aquí tu mensaje..."
-            required></textarea>
-        </div>
-
-        <button class="btn" type="submit">
-            Enviar consulta
-        </button>
-
-        <div id="form-message"></div>
-
-    </form>
-
-</section>
-
-</main>
-
-<!-- PIE DE PAGINA -->
-
-<footer>
-
-    <strong>Entre Cuentos</strong>
-
-    <span>
-        © 2026 Entre Cuentos. Todos los derechos reservados.
-    </span>
-
-    <a href="#inicio" class="back-top">
-        Volver arriba ↑
+  <div class="section-heading">
+    <div class="eyebrow dark">Historias que siguen vivas</div>
+    <h2>Revive los clásicos</h2>
+    <p>
+      Conoce los relatos que dieron origen a Entre Cuentos y descubre distintas
+      formas de interpretar sus mundos y personajes.
+    </p>
+  </div>
+ 
+  <div class="story-grid">
+    <article class="story-card">
+      <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=700&q=80" alt="Bosque de cuento" width="700" height="500" loading="lazy">
+      <div class="story-copy">
+        <h3>La Bella Durmiente</h3>
+        <p>Una exploración de los orígenes y motivos simbólicos del cuento clásico de la princesa dormida y el bosque encantado.</p>
+        <button class="text-link" data-story="La Bella Durmiente">Conocer la historia ↗</button>
+      </div>
+    </article>
+ 
+    <article class="story-card">
+      <img src="https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=700&q=80" alt="Libro antiguo" width="700" height="500" loading="lazy">
+      <div class="story-copy">
+        <h3>La Cenicienta</h3>
+        <p>Una interpretación de la transformación y las reinterpretaciones visuales que han definido este cuento a través de generaciones.</p>
+        <button class="text-link" data-story="La Cenicienta">Conocer la historia ↗</button>
+      </div>
+    </article>
+ 
+    <article class="story-card">
+      <img src="https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=700&q=80" alt="Camino en el bosque" width="700" height="500" loading="lazy">
+      <div class="story-copy">
+        <h3>Caperucita Roja</h3>
+        <p>Un análisis del simbolismo del bosque y los personajes presentes en la construcción de este clásico relato.</p>
+        <button class="text-link" data-story="Caperucita Roja">Conocer la historia ↗</button>
+      </div>
+    </article>
+ 
+    <article class="story-card">
+      <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=700&q=80" alt="Paisaje natural" width="700" height="500" loading="lazy">
+      <div class="story-copy">
+        <h3>Hansel y Gretel</h3>
+        <p>Dos hermanos se enfrentan a un bosque desconocido y a una casa que esconde mucho más de lo que aparenta.</p>
+        <button class="text-link" data-story="Hansel y Gretel">Conocer la historia ↗</button>
+      </div>
+    </article>
+ 
+    <article class="story-card">
+      <img src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=700&q=80" alt="Bosque iluminado" width="700" height="500" loading="lazy">
+      <div class="story-copy">
+        <h3>Blanca Nieves</h3>
+        <p>Un relato de contrastes, envidia y esperanza que ha inspirado múltiples representaciones visuales.</p>
+        <button class="text-link" data-story="Blanca Nieves">Conocer la historia ↗</button>
+      </div>
+    </article>
+ 
+    <article class="story-card">
+      <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=700&q=80" alt="Bosque misterioso" width="700" height="500" loading="lazy">
+      <div class="story-copy">
+        <h3>El Lobo y los Siete Cabritos</h3>
+        <p>Una historia sobre la astucia, la confianza y las lecciones que se esconden detrás de sus personajes.</p>
+        <button class="text-link" data-story="El Lobo y los Siete Cabritos">Conocer la historia ↗</button>
+      </div>
+    </article>
+  </div>
+ 
+  <div class="more-stories">
+    <a class="btn" href="https://drive.google.com/drive/folders/1yC45oHP_wcAV3M6TzxEJzGehF3pG0WkI?usp=sharing" target="_blank" rel="noopener noreferrer">
+      Explorar recursos <span class="sr-only">(se abre en una pestaña nueva)</span>
     </a>
-
-</footer>
-
-<!-- VENTANA DE LOS CUENTOS -->
-
-<div class="modal" id="story-modal">
-
-    <div class="modal-box">
-
-        <button class="close-modal">×</button>
-
-        <div class="eyebrow">
-            Entre Cuentos · Expo Diseño 2026
-        </div>
-
-        <h3 id="modal-title">Una historia por descubrir</h3>
-
-        <p id="modal-text">
-            Explora el universo de este cuento dentro
-            de nuestra exposición.
-        </p>
-
-        <button class="btn close-action">
-            Seguir explorando
-        </button>
-
+  </div>
+</section>
+ 
+<section class="section portfolio" id="portafolio">
+  <div class="section-heading">
+    <div class="eyebrow">Ideas hechas diseño</div>
+    <h2>Portafolio</h2>
+    <p>
+      Una muestra del trabajo, la experimentación y el aprendizaje de los
+      estudiantes a lo largo de su formación.
+    </p>
+  </div>
+ 
+  <div class="portfolio-grid">
+    <article class="project">
+      <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=700&q=80" alt="Dibujo artístico" width="700" height="680" loading="lazy">
+      <div class="project-info">
+        <small>Primer semestre</small>
+        <h3>Iniciación al dibujo</h3>
+        <p>El lenguaje visual comienza con el trazo.</p>
+      </div>
+    </article>
+ 
+    <article class="project">
+      <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=700&q=80" alt="Cámara fotográfica" width="700" height="680" loading="lazy">
+      <div class="project-info">
+        <small>Tercer semestre</small>
+        <h3>Fotografía</h3>
+        <p>Capturar momentos, perspectivas y detalles.</p>
+      </div>
+    </article>
+ 
+    <article class="project">
+      <img src="https://images.unsplash.com/photo-1618005198919-d3d4b5a92ead?auto=format&fit=crop&w=700&q=80" alt="Diseño 3D" width="700" height="680" loading="lazy">
+      <div class="project-info">
+        <small>Séptimo semestre</small>
+        <h3>Modelado y animación 3D</h3>
+        <p>Personajes y escenarios que cobran vida.</p>
+      </div>
+    </article>
+ 
+    <article class="project">
+      <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=700&q=80" alt="Diseño de señalización" width="700" height="680" loading="lazy">
+      <div class="project-info">
+        <small>Quinto semestre</small>
+        <h3>Señalética y señalización</h3>
+        <p>Diseño que orienta y comunica.</p>
+      </div>
+    </article>
+ 
+    <article class="project">
+      <img src="https://images.unsplash.com/photo-1455390582262-044c00c3a8c8?auto=format&fit=crop&w=700&q=80" alt="Herramientas de escritura" width="700" height="680" loading="lazy">
+      <div class="project-info">
+        <small>Tercer semestre</small>
+        <h3>Sistemas de impresión</h3>
+        <p>Del concepto al resultado impreso.</p>
+      </div>
+    </article>
+ 
+    <article class="project">
+      <img src="https://images.unsplash.com/photo-1545235617-9465d2a55698?auto=format&fit=crop&w=700&q=80" alt="Diseño gráfico" width="700" height="680" loading="lazy">
+      <div class="project-info">
+        <small>Tercer semestre</small>
+        <h3>Diseño de imágenes vectoriales</h3>
+        <p>Formas, color y síntesis visual.</p>
+      </div>
+    </article>
+  </div>
+</section>
+ 
+<section class="section social" id="redes">
+  <div class="section-heading">
+    <div class="eyebrow dark">Sigue el recorrido</div>
+    <h2>Desde nuestras redes</h2>
+    <p>
+      Conoce un poco más de la experiencia, los procesos creativos y los momentos
+      que forman parte de Expo Diseño.
+    </p>
+  </div>
+ 
+  <div class="social-grid">
+    <article class="post">
+      <img src="https://images.unsplash.com/photo-1455390582262-044c00c3a8c8?auto=format&fit=crop&w=600&q=80" alt="Libro abierto" width="600" height="440" loading="lazy">
+      <div class="post-meta"><span>Detrás del diseño</span></div>
+      <h3>Técnicas creativas para reinterpretar cuentos clásicos</h3>
+      <p>La lectura y la imaginación se convierten en punto de partida para nuevas propuestas visuales.</p>
+    </article>
+ 
+    <article class="post">
+      <img src="https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=600&q=80" alt="Libros" width="600" height="440" loading="lazy">
+      <div class="post-meta"><span>Inspiración</span></div>
+      <h3>La estética fantástica en la exposición</h3>
+      <p>Un recorrido por los elementos gráficos que construyen el universo de Entre Cuentos.</p>
+    </article>
+ 
+    <article class="post">
+      <img src="https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=600&q=80" alt="Bosque" width="600" height="440" loading="lazy">
+      <div class="post-meta"><span>Historias</span></div>
+      <h3>Explorando los cuentos de los hermanos Grimm</h3>
+      <p>Los relatos clásicos continúan inspirando nuevas formas de contar y comunicar.</p>
+    </article>
+  </div>
+ 
+  <div class="more-stories">
+    <a href="#contacto" class="btn">Conoce más</a>
+  </div>
+</section>
+ 
+<section class="section contact" id="contacto">
+  <div class="contact-copy">
+    <div class="eyebrow dark">Estamos para escucharte</div>
+    <h2>Consultas generales</h2>
+    <div class="ornament"></div>
+    <p>
+      Si te interesan las reinterpretaciones visuales de los cuentos clásicos o
+      tienes preguntas sobre nuestra exposición universitaria, estaremos
+      encantados de recibir tu consulta. Nuestro equipo comparte información
+      sobre el legado de los hermanos Grimm y las técnicas contemporáneas de
+      diseño gráfico.
+    </p>
+ 
+    <!-- Cambia cada href por el enlace real de la red social -->
+    <div class="social-links">
+      <a href="#redes" aria-label="Facebook">f</a>
+      <a href="#redes" aria-label="Instagram">◎</a>
+      <a href="#redes" aria-label="YouTube">▶</a>
+      <a href="#redes" aria-label="X">𝕏</a>
+      <a href="#redes" aria-label="TikTok">♪</a>
     </div>
-
-</div>
-
-<!-- JAVASCRIPT -->
-
+  </div>
+ 
+  <form id="contact-form">
+    <div class="field">
+      <label for="nombre">Nombre *</label>
+      <input type="text" id="nombre" name="nombre" autocomplete="given-name" placeholder="Introduce tu nombre" required>
+    </div>
+ 
+    <div class="field">
+      <label for="apellido">Apellidos *</label>
+      <input type="text" id="apellido" name="apellido" autocomplete="family-name" placeholder="Introduce tus apellidos" required>
+    </div>
+ 
+    <div class="field full">
+      <label for="correo">Correo electrónico *</label>
+      <input type="email" id="correo" name="correo" autocomplete="email" placeholder="nombre@ejemplo.com" required>
+    </div>
+ 
+    <div class="field full">
+      <label for="tipo">Tipo de consulta *</label>
+      <select id="tipo" name="tipo" required>
+        <option value="">Selecciona una opción</option>
+        <option>Preguntas sobre la exposición</option>
+        <option>Contenido educativo</option>
+        <option>General</option>
+      </select>
+    </div>
+ 
+    <div class="field full">
+      <label for="mensaje">Mensaje *</label>
+      <textarea id="mensaje" name="mensaje" placeholder="Escribe aquí tu mensaje..." required></textarea>
+    </div>
+ 
+    <button class="btn" type="submit">Enviar consulta</button>
+    <div id="form-message" role="status" aria-live="polite"></div>
+  </form>
+</section>
+ 
+</main>
+ 
+<footer>
+  <strong>Entre Cuentos</strong>
+  <span>© 2026 Entre Cuentos. Todos los derechos reservados.</span>
+  <a href="#inicio" class="back-top">Volver arriba ↑</a>
+</footer>
+ 
+<dialog class="modal" id="story-modal" aria-labelledby="modal-title">
+  <div class="modal-box">
+    <button class="close-modal" aria-label="Cerrar">×</button>
+    <div class="eyebrow dark">Entre Cuentos · Expo Diseño 2026</div>
+    <h3 id="modal-title">Una historia por descubrir</h3>
+    <p id="modal-text">Explora el universo de este cuento dentro de nuestra exposición.</p>
+    <button class="btn close-action">Seguir explorando</button>
+  </div>
+</dialog>
+ 
+<style>
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+ 
 <script>
-
-// MENU RESPONSIVE
-
+// ---------- Menú responsive ----------
 const menuButton = document.querySelector('.menu-toggle');
 const nav = document.querySelector('#main-nav');
-
-menuButton.addEventListener('click', () => {
-
-    const opened = nav.classList.toggle('open');
-
-    menuButton.textContent = opened ? '×' : '☰';
-
-});
-
-document.querySelectorAll('nav a').forEach(link => {
-
-    link.addEventListener('click', () => {
-
-        nav.classList.remove('open');
-        menuButton.textContent = '☰';
-
-    });
-
-});
-
-
-// INFORMACION DE LOS CUENTOS
-
-const modal = document.querySelector('#story-modal');
-
-const storyDescriptions = {
-
-    'La Bella Durmiente':
-    'Una princesa, un hechizo y un bosque que guarda el paso del tiempo. Descubre cómo este relato ha inspirado distintas imágenes y reinterpretaciones.',
-
-    'La Cenicienta':
-    'Una historia de transformación, esperanza y nuevos comienzos que ha sido contada de muchas maneras a través de los años.',
-
-    'Caperucita Roja':
-    'Un camino por el bosque, una niña y un lobo. Un cuento que invita a explorar sus símbolos y personajes.',
-
-    'Hansel y Gretel':
-    'Dos hermanos se pierden en el bosque y encuentran una casa misteriosa. Una historia sobre ingenio, unión y valentía.',
-
-    'Blanca Nieves':
-    'Un espejo, siete compañeros y una historia que explora la belleza, los celos y la esperanza.',
-
-    'El Lobo y los Siete Cabritos':
-    'Una fábula sobre la confianza y la astucia, protagonizada por una familia que debe mantenerse unida.'
-
-};
-
-
-// ABRIR VENTANA
-
-document.querySelectorAll('[data-story]').forEach(button => {
-
-    button.addEventListener('click', () => {
-
-        const title = button.dataset.story;
-
-        document.querySelector('#modal-title').textContent = title;
-
-        document.querySelector('#modal-text').textContent =
-            storyDescriptions[title];
-
-        modal.classList.add('open');
-
-    });
-
-});
-
-
-// CERRAR VENTANA
-
-function closeModal() {
-    modal.classList.remove('open');
+ 
+function setMenu(open) {
+  nav.classList.toggle('open', open);
+  menuButton.textContent = open ? '×' : '☰';
+  menuButton.setAttribute('aria-expanded', open);
+  menuButton.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
 }
-
-document.querySelector('.close-modal')
-.addEventListener('click', closeModal);
-
-document.querySelector('.close-action')
-.addEventListener('click', closeModal);
-
-modal.addEventListener('click', event => {
-
-    if (event.target === modal) {
-        closeModal();
-    }
-
+ 
+menuButton.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+nav.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+ 
+// ---------- Ventana de cuentos ----------
+const modal = document.querySelector('#story-modal');
+const modalTitle = document.querySelector('#modal-title');
+const modalText = document.querySelector('#modal-text');
+ 
+const stories = {
+  'La Bella Durmiente': 'Una princesa, un hechizo y un bosque que guarda el paso del tiempo. Descubre cómo este relato ha inspirado distintas imágenes y reinterpretaciones.',
+  'La Cenicienta': 'Una historia de transformación, esperanza y nuevos comienzos que ha sido contada de muchas maneras a través de los años.',
+  'Caperucita Roja': 'Un camino por el bosque, una niña y un lobo. Un cuento que invita a explorar sus símbolos y personajes.',
+  'Hansel y Gretel': 'Dos hermanos se pierden en el bosque y encuentran una casa misteriosa. Una historia sobre ingenio, unión y valentía.',
+  'Blanca Nieves': 'Un espejo, siete compañeros y una historia que explora la belleza, los celos y la esperanza.',
+  'El Lobo y los Siete Cabritos': 'Una fábula sobre la confianza y la astucia, protagonizada por una familia que debe mantenerse unida.'
+};
+ 
+document.querySelectorAll('[data-story]').forEach(button => {
+  button.addEventListener('click', () => {
+    const title = button.dataset.story;
+    modalTitle.textContent = title;
+    modalText.textContent = stories[title] ?? '';
+    modal.showModal();   // <dialog> maneja el foco y la tecla Esc por nosotros
+  });
 });
-
-document.addEventListener('keydown', event => {
-
-    if (event.key === 'Escape') {
-        closeModal();
-    }
-
+ 
+modal.querySelectorAll('.close-modal, .close-action').forEach(b =>
+  b.addEventListener('click', () => modal.close())
+);
+ 
+// Cerrar al hacer clic fuera de la caja
+modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
+ 
+// ---------- Formulario ----------
+document.querySelector('#contact-form').addEventListener('submit', event => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const nombre = form.nombre.value.trim();
+ 
+  // Demostración: aquí se conectaría un servicio real (Formspree, EmailJS, etc.)
+  document.querySelector('#form-message').textContent =
+    `¡Gracias por escribirnos, ${nombre}! Tu mensaje quedó registrado en esta demostración.`;
+ 
+  form.reset();
 });
-
-
-// FORMULARIO
-
-document.querySelector('#contact-form')
-.addEventListener('submit', event => {
-
-    event.preventDefault();
-
-    const form = event.currentTarget;
-
-    document.querySelector('#form-message').textContent =
-        '¡Gracias por escribirnos, ' +
-        form.nombre.value.trim() +
-        '! Tu mensaje quedó registrado en esta demostración.';
-
-    form.reset();
-
-});
-
 </script>
-
+ 
 </body>
 </html>
+ 
