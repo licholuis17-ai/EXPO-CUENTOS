@@ -125,7 +125,6 @@ nav a:hover {
     text-align: center;
     color: white;
     position: relative;
-
     background:
     linear-gradient(rgba(9,31,20,.35), rgba(8,29,18,.85)),
     url("https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=2200&q=90")
@@ -349,12 +348,16 @@ h2 {
     gap: 22px;
 }
 
+/* TARJETAS ACTUALIZADAS */
+
 .project {
+    display: block;
     position: relative;
     overflow: hidden;
     background: #182e20;
     color: white;
     min-height: 340px;
+    cursor: pointer;
 }
 
 .project img {
@@ -366,6 +369,15 @@ h2 {
 .project:hover img {
     transform: scale(1.06);
     opacity: .55;
+}
+
+.project:hover {
+    color: white;
+}
+
+.project:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 4px;
 }
 
 .project-info {
@@ -927,7 +939,7 @@ footer strong {
 
         <a class="btn"
         href="https://drive.google.com/drive/folders/1yC45oHP_wcAV3M6TzxEJzGehF3pG0WkI?usp=sharing"
-        target="_blank">
+        target="_blank" rel="noopener noreferrer">
             Explorar recursos
         </a>
 
@@ -955,7 +967,10 @@ footer strong {
 
     <div class="portfolio-grid">
 
-        <article class="project">
+        <!-- 01 DIBUJO -->
+
+        <a class="project" href="dibujo.html"
+        aria-label="Ver proyectos de Iniciación al dibujo">
 
             <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=900&q=85" alt="Dibujo artístico">
 
@@ -965,9 +980,12 @@ footer strong {
                 <p>El lenguaje visual comienza con el trazo.</p>
             </div>
 
-        </article>
+        </a>
 
-        <article class="project">
+        <!-- 02 FOTOGRAFIA -->
+
+        <a class="project" href="fotografia.html"
+        aria-label="Ver proyectos de Fotografía">
 
             <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=85" alt="Fotografía">
 
@@ -977,9 +995,12 @@ footer strong {
                 <p>Capturar momentos, perspectivas y detalles.</p>
             </div>
 
-        </article>
+        </a>
 
-        <article class="project">
+        <!-- 03 MODELADO -->
+
+        <a class="project" href="modelado.html"
+        aria-label="Ver proyectos de Modelado y animación 3D">
 
             <img src="https://images.unsplash.com/photo-1618005198919-d3d4b5a92ead?auto=format&fit=crop&w=900&q=85" alt="Diseño 3D">
 
@@ -989,9 +1010,12 @@ footer strong {
                 <p>Personajes y escenarios que cobran vida.</p>
             </div>
 
-        </article>
+        </a>
 
-        <article class="project">
+        <!-- 04 SEÑALETICA -->
+
+        <a class="project" href="señaletica.html"
+        aria-label="Ver proyectos de Señalética y señalización">
 
             <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=85" alt="Diseño de señalización">
 
@@ -1001,9 +1025,12 @@ footer strong {
                 <p>Diseño que orienta y comunica.</p>
             </div>
 
-        </article>
+        </a>
 
-        <article class="project">
+        <!-- 05 IMPRESION -->
+
+        <a class="project" href="impresion.html"
+        aria-label="Ver proyectos de Sistemas de impresión">
 
             <img src="https://images.unsplash.com/photo-1455390582262-044c00c3a8c8?auto=format&fit=crop&w=900&q=85" alt="Herramientas de escritura">
 
@@ -1013,9 +1040,12 @@ footer strong {
                 <p>Del concepto al resultado impreso.</p>
             </div>
 
-        </article>
+        </a>
 
-        <article class="project">
+        <!-- 06 VECTORIALES -->
+
+        <a class="project" href="vectoriales.html"
+        aria-label="Ver proyectos de Diseño de imágenes vectoriales">
 
             <img src="https://images.unsplash.com/photo-1545235617-9465d2a55698?auto=format&fit=crop&w=900&q=85" alt="Diseño gráfico">
 
@@ -1025,7 +1055,7 @@ footer strong {
                 <p>Formas, color y síntesis visual.</p>
             </div>
 
-        </article>
+        </a>
 
     </div>
 
