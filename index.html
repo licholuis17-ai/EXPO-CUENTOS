@@ -66,30 +66,15 @@ img {
 .brand {
     display: flex;
     align-items: center;
-    gap: 12px;
     color: var(--forest);
+    text-decoration: none;
 }
 
-.brand-mark {
-    width: 42px;
-    height: 42px;
-    border: 1px solid var(--gold);
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-    font: bold 11px var(--serif);
-    text-align: center;
-}
-
-.brand-name {
-    font: bold 25px var(--serif);
-}
-
-.brand-name span {
+.brand-logo {
+    width: 180px;
+    height: 60px;
+    object-fit: contain;
     display: block;
-    font: 8px var(--sans);
-    letter-spacing: 3px;
-    text-align: center;
 }
 
 nav {
@@ -348,8 +333,6 @@ h2 {
     gap: 22px;
 }
 
-/* TARJETAS ACTUALIZADAS */
-
 .project {
     display: block;
     position: relative;
@@ -540,9 +523,10 @@ footer {
     font-size: 10px;
 }
 
-footer strong {
-    color: var(--gold);
-    font: 600 23px var(--serif);
+.footer-logo {
+    width: 150px;
+    height: 55px;
+    object-fit: contain;
 }
 
 .back-top {
@@ -639,6 +623,11 @@ footer strong {
 
 @media(max-width:560px) {
 
+    .brand-logo {
+        width: 140px;
+        height: 50px;
+    }
+
     .hero {
         min-height: 600px;
     }
@@ -687,11 +676,7 @@ footer strong {
 <header class="topbar">
 
     <a class="brand" href="#inicio">
-        <div class="brand-mark">ENTRE<br>CUENTOS</div>
-        <div class="brand-name">
-            Entre Cuentos
-            <span>Expo Diseño 2026</span>
-        </div>
+        <img src="logo.png" alt="Logo Entre Cuentos" class="brand-logo">
     </a>
 
     <button class="menu-toggle" aria-label="Abrir menú">☰</button>
@@ -826,9 +811,7 @@ footer strong {
     <div class="story-grid">
 
         <article class="story-card">
-
             <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=85" alt="Bosque de cuento">
-
             <div class="story-copy">
                 <h3>La Bella Durmiente</h3>
                 <p>
@@ -840,13 +823,10 @@ footer strong {
                     Conocer la historia ↗
                 </button>
             </div>
-
         </article>
 
         <article class="story-card">
-
             <img src="https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=900&q=85" alt="Libro antiguo">
-
             <div class="story-copy">
                 <h3>La Cenicienta</h3>
                 <p>
@@ -858,13 +838,10 @@ footer strong {
                     Conocer la historia ↗
                 </button>
             </div>
-
         </article>
 
         <article class="story-card">
-
             <img src="https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=900&q=85" alt="Camino en el bosque">
-
             <div class="story-copy">
                 <h3>Caperucita Roja</h3>
                 <p>
@@ -876,13 +853,10 @@ footer strong {
                     Conocer la historia ↗
                 </button>
             </div>
-
         </article>
 
         <article class="story-card">
-
             <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=85" alt="Paisaje natural">
-
             <div class="story-copy">
                 <h3>Hansel y Gretel</h3>
                 <p>
@@ -894,13 +868,10 @@ footer strong {
                     Conocer la historia ↗
                 </button>
             </div>
-
         </article>
 
         <article class="story-card">
-
             <img src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=900&q=85" alt="Bosque iluminado">
-
             <div class="story-copy">
                 <h3>Blanca Nieves</h3>
                 <p>
@@ -912,13 +883,10 @@ footer strong {
                     Conocer la historia ↗
                 </button>
             </div>
-
         </article>
 
         <article class="story-card">
-
             <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=900&q=85" alt="Bosque misterioso">
-
             <div class="story-copy">
                 <h3>El Lobo y los Siete Cabritos</h3>
                 <p>
@@ -930,19 +898,16 @@ footer strong {
                     Conocer la historia ↗
                 </button>
             </div>
-
         </article>
 
     </div>
 
     <div class="more-stories">
-
         <a class="btn"
         href="https://drive.google.com/drive/folders/1yC45oHP_wcAV3M6TzxEJzGehF3pG0WkI?usp=sharing"
         target="_blank" rel="noopener noreferrer">
             Explorar recursos
         </a>
-
     </div>
 
 </section>
@@ -952,109 +917,75 @@ footer strong {
 <section class="section portfolio" id="portafolio">
 
     <div class="section-heading">
-
         <div class="eyebrow">Ideas hechas diseño</div>
-
         <h2>Portafolio</h2>
-
         <p>
             Una muestra del trabajo, la experimentación
             y el aprendizaje de los estudiantes a lo largo
             de su formación.
         </p>
-
     </div>
 
     <div class="portfolio-grid">
 
-        <!-- 01 DIBUJO -->
-
         <a class="project" href="dibujo.html"
         aria-label="Ver proyectos de Iniciación al dibujo">
-
             <img src="dibujo jaja.jpg" alt="Dibujo artístico">
-
             <div class="project-info">
                 <small>01 · Primer semestre</small>
                 <h3>Iniciación al dibujo</h3>
                 <p>El lenguaje visual comienza con el trazo.</p>
             </div>
-
         </a>
-
-        <!-- 02 FOTOGRAFIA -->
 
         <a class="project" href="fotografia.html"
         aria-label="Ver proyectos de Fotografía">
-
             <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=85" alt="Fotografía">
-
             <div class="project-info">
                 <small>02 · Tercer semestre</small>
                 <h3>Fotografía</h3>
                 <p>Capturar momentos, perspectivas y detalles.</p>
             </div>
-
         </a>
-
-        <!-- 03 MODELADO -->
 
         <a class="project" href="modelado.html"
         aria-label="Ver proyectos de Modelado y animación 3D">
-
             <img src="muñeco.jpg" alt="Modelado">
-
             <div class="project-info">
                 <small>03 · Séptimo semestre</small>
                 <h3>Modelado y animación 3D</h3>
                 <p>Personajes y escenarios que cobran vida.</p>
             </div>
-
         </a>
-
-        <!-- 04 SEÑALETICA -->
 
         <a class="project" href="señaletica.html"
         aria-label="Ver proyectos de Señalética y señalización">
-
             <img src="señaletica.jpg" alt="Diseño de señalización">
-
             <div class="project-info">
                 <small>04 · Quinto semestre</small>
                 <h3>Señalética y señalización</h3>
                 <p>Diseño que orienta y comunica.</p>
             </div>
-
         </a>
-
-        <!-- 05 IMPRESION -->
 
         <a class="project" href="impresion.html"
         aria-label="Ver proyectos de Sistemas de impresión">
-
             <img src="sistemas.jpg" alt="Herramientas de escritura">
-
             <div class="project-info">
                 <small>05 · Tercer semestre</small>
                 <h3>Sistemas de impresión</h3>
                 <p>Del concepto al resultado impreso.</p>
             </div>
-
         </a>
-
-        <!-- 06 VECTORIALES -->
 
         <a class="project" href="vectoriales.html"
         aria-label="Ver proyectos de Diseño de imágenes vectoriales">
-
             <img src="https://images.unsplash.com/photo-1545235617-9465d2a55698?auto=format&fit=crop&w=900&q=85" alt="Diseño gráfico">
-
             <div class="project-info">
                 <small>06 · Tercer semestre</small>
                 <h3>Diseño de imágenes vectoriales</h3>
                 <p>Formas, color y síntesis visual.</p>
             </div>
-
         </a>
 
     </div>
@@ -1066,73 +997,54 @@ footer strong {
 <section class="section social" id="redes">
 
     <div class="section-heading">
-
         <div class="eyebrow">Sigue el recorrido</div>
-
         <h2>Desde nuestras redes</h2>
-
         <p>
             Conoce un poco más de la experiencia,
             los procesos creativos y los momentos
             que forman parte de Expo Diseño.
         </p>
-
     </div>
 
     <div class="social-grid">
 
         <article class="post">
-
             <img src="inspiracion.webp" alt="Libro abierto">
-
             <div class="post-meta">
                 <span>Detrás del diseño</span>
                 <span>01</span>
             </div>
-
             <h3>Técnicas creativas para reinterpretar cuentos clásicos</h3>
-
             <p>
                 La lectura y la imaginación se convierten
                 en punto de partida para nuevas propuestas visuales.
             </p>
-
         </article>
 
         <article class="post">
-
             <img src="https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=800&q=85" alt="Libros">
-
             <div class="post-meta">
                 <span>Inspiración</span>
                 <span>02</span>
             </div>
-
             <h3>La estética fantástica en la exposición</h3>
-
             <p>
                 Un recorrido por los elementos gráficos
                 que construyen el universo de Entre Cuentos.
             </p>
-
         </article>
 
         <article class="post">
-
             <img src="https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=800&q=85" alt="Bosque">
-
             <div class="post-meta">
                 <span>Historias</span>
                 <span>03</span>
             </div>
-
             <h3>Explorando los cuentos de los hermanos Grimm</h3>
-
             <p>
                 Los relatos clásicos continúan inspirando
                 nuevas formas de contar y comunicar.
             </p>
-
         </article>
 
     </div>
@@ -1148,11 +1060,8 @@ footer strong {
 <section class="section contact" id="contacto">
 
     <div class="contact-copy">
-
         <div class="eyebrow">Estamos para escucharte</div>
-
         <h2>Consultas generales</h2>
-
         <div class="ornament"></div>
 
         <p>
@@ -1172,7 +1081,6 @@ footer strong {
             <a href="#redes">𝕏</a>
             <a href="#redes">♪</a>
         </div>
-
     </div>
 
     <form id="contact-form">
@@ -1197,7 +1105,6 @@ footer strong {
 
         <div class="field full">
             <label for="tipo">Tipo de consulta *</label>
-
             <select id="tipo" required>
                 <option value="">Selecciona una opción</option>
                 <option>Preguntas sobre la exposición</option>
@@ -1229,7 +1136,7 @@ footer strong {
 
 <footer>
 
-    <strong>Entre Cuentos</strong>
+    <img src="logo.png" alt="Entre Cuentos" class="footer-logo">
 
     <span>
         © 2026 Entre Cuentos. Todos los derechos reservados.
