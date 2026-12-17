@@ -1,0 +1,834 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diseño de imágenes vectoriales | Entre Cuentos</title>
+<meta name="description" content="Formas, color y síntesis visual. Se construyen ilustraciones y logotipos que se pueden escalar sin perder calidad.">
+<meta name="theme-color" content="#1B2721">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --forest: #1B2721;
+  --forest-2: #263a2f;
+  --gold: #B18F5D;
+  --parch: #F5EAD4;
+  --white: #FFFFFF;
+  --sepia: #8A6A4F;
+  --sepia-d: #6b4f38;
+  --coal: #3D3D3D;
+  --splay: "Cinzel Decorative", Georgia, serif;
+  --title: "Libre Baskerville", Georgia, serif;
+  --h: 76px;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .54 0 0 0 0 .42 0 0 0 0 .31 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--h) + 8px);
+}
+
+body {
+  background: var(--parch) var(--grain);
+  color: var(--coal);
+  font: 400 15px/1.65 var(--title);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.skip {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 100;
+  background: var(--forest);
+  color: #fff;
+  padding: 10px 16px;
+}
+
+.skip:focus {
+  top: 12px;
+}
+
+#bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0;
+  background: var(--gold);
+  z-index: 60;
+}
+
+h1, h2, h3 {
+  font-family: var(--title);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--forest);
+}
+
+.label {
+  font: 700 11px var(--title);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--sepia-d);
+  margin-bottom: 14px;
+}
+
+.top {
+  height: var(--h);
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5%;
+  background: var(--parch) var(--grain);
+  border-bottom: 1px solid var(--gold);
+  box-shadow: 0 6px 18px rgba(27,39,33,.1);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--forest);
+}
+
+.mark {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--sepia);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font: 700 8px/1.15 var(--splay);
+  text-align: center;
+  color: var(--sepia);
+}
+
+.brand b {
+  font: 700 20px var(--splay);
+  letter-spacing: .03em;
+}
+
+nav {
+  display: flex;
+  gap: 6px;
+}
+
+nav a {
+  font: 400 14px var(--title);
+  color: var(--forest);
+  border-radius: 999px;
+  padding: 8px 18px;
+  transition: .2s;
+}
+
+nav a:hover {
+  color: var(--sepia);
+}
+
+nav a[aria-current] {
+  background: var(--forest);
+  color: var(--parch);
+  box-shadow: inset 0 0 0 1px var(--gold);
+}
+
+.burger {
+  display: none;
+  width: 44px;
+  height: 44px;
+  background: none;
+  border: 1px solid var(--sepia);
+  border-radius: 6px;
+  font-size: 22px;
+  color: var(--forest);
+  cursor: pointer;
+}
+
+.wrap {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.side {
+  position: sticky;
+  top: var(--h);
+  align-self: start;
+  height: calc(100vh - var(--h));
+  overflow: auto;
+  padding: 26px 22px;
+  border-right: 1px solid rgba(177,143,93,.55);
+}
+
+.side details {
+  border-bottom: 1px solid rgba(177,143,93,.45);
+}
+
+.side summary {
+  font: 700 16px var(--title);
+  padding: 13px 24px 13px 0;
+  color: var(--forest);
+  cursor: pointer;
+  position: relative;
+  list-style: none;
+}
+
+.side summary::-webkit-details-marker {
+  display: none;
+}
+
+.side summary::after {
+  content: "+";
+  position: absolute;
+  right: 0;
+  top: 9px;
+  font-size: 20px;
+  color: var(--gold);
+}
+
+.side details[open] summary::after {
+  content: "–";
+}
+
+.side ul {
+  list-style: none;
+  padding: 0 0 12px 14px;
+}
+
+.side li a {
+  display: block;
+  font-size: 13px;
+  padding: 5px 0;
+  color: #4a4a40;
+}
+
+.side li a:hover {
+  color: var(--sepia);
+  text-decoration: underline;
+}
+
+.side a[aria-current] {
+  color: var(--forest);
+  font-weight: 700;
+}
+
+.castle {
+  display: block;
+  width: 100%;
+  max-width: 200px;
+  margin: 26px auto 0;
+  color: var(--sepia);
+  opacity: .8;
+}
+
+#main {
+  min-width: 0;
+}
+
+.sec {
+  padding: 56px 5%;
+}
+
+.back {
+  display: inline-block;
+  font: 700 12px var(--title);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--sepia-d);
+  border-bottom: 1px solid var(--gold);
+  margin-bottom: 30px;
+}
+
+.mhero {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: 6%;
+  align-items: center;
+  margin-bottom: 60px;
+}
+
+.mtitle {
+  font-family: var(--title);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0;
+  font-size: clamp(28px, 3.5vw, 42px);
+  color: var(--forest);
+  margin-bottom: 24px;
+}
+
+.sprig {
+  display: block;
+  width: 170px;
+  height: 20px;
+  color: var(--gold);
+  margin: 0 0 26px;
+}
+
+.mhero p {
+  max-width: 62ch;
+}
+
+.mhero img {
+  height: 340px;
+  border: 1px solid var(--gold);
+  padding: 8px;
+  background: var(--white);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 22px 0 28px;
+}
+
+.chips span {
+  border: 1px solid var(--sepia);
+  padding: 5px 14px;
+  font-size: 12px;
+  border-radius: 99px;
+  color: var(--sepia-d);
+}
+
+.btn {
+  display: inline-block;
+  padding: 13px 30px;
+  background: var(--forest);
+  color: var(--parch);
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 2px var(--forest), inset 0 0 0 3px rgba(177,143,93,.65);
+  font: 700 14px var(--title);
+  cursor: pointer;
+  transition: .25s;
+}
+
+.btn:hover {
+  background: var(--sepia);
+  color: #fff;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+}
+
+.ph {
+  aspect-ratio: 4/3;
+  border: 1px dashed var(--sepia);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 16px;
+  font-size: 13px;
+  color: var(--sepia-d);
+  background: rgba(255,255,255,.45);
+}
+
+.mnav {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 60px;
+  padding-top: 24px;
+  border-top: 1px solid var(--gold);
+}
+
+.mnav a {
+  font: 600 18px var(--title);
+  color: var(--forest);
+}
+
+.mnav a:hover {
+  color: var(--sepia);
+}
+
+footer {
+  background: var(--forest) var(--grain);
+  border-top: 2px solid var(--gold);
+  padding: 36px 5% 22px;
+  display: grid;
+  grid-template-columns: 1.1fr repeat(3, 1fr) auto;
+  gap: 28px;
+  align-items: start;
+  color: var(--parch);
+  font-size: 12px;
+}
+
+footer h4 {
+  font: 700 13px var(--title);
+  color: var(--parch);
+  margin-bottom: 10px;
+}
+
+footer ul {
+  list-style: none;
+  padding: 0;
+}
+
+footer li {
+  padding: 2px 0;
+}
+
+footer li a {
+  color: rgba(245,234,212,.85);
+}
+
+footer a:hover {
+  color: var(--gold);
+}
+
+.fbrand {
+  font: 700 24px/1.1 var(--splay);
+}
+
+.fsmall {
+  margin-top: 12px;
+  opacity: .8;
+}
+
+.fsoc {
+  display: flex;
+  gap: 10px;
+}
+
+.fsoc a {
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+}
+
+.fbot {
+  grid-column: 1 / -1;
+  border-top: 1px solid rgba(177,143,93,.35);
+  padding-top: 16px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+#up {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--forest);
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  font-size: 20px;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s;
+  z-index: 40;
+}
+
+#up.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (max-width: 1000px) {
+  .wrap {
+    display: block;
+  }
+
+  .side {
+    display: none;
+  }
+}
+
+@media (max-width: 880px) {
+  .burger {
+    display: block;
+  }
+
+  nav {
+    display: none;
+    position: absolute;
+    top: var(--h);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    background: var(--parch);
+    padding: 14px 5% 20px;
+    border-bottom: 1px solid var(--gold);
+  }
+
+  nav.open {
+    display: flex;
+  }
+
+  nav a {
+    padding: 13px 8px;
+    font-size: 15px;
+  }
+
+  .mhero {
+    grid-template-columns: 1fr;
+  }
+
+  .mhero img {
+    height: 260px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  footer {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .fbot {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 560px) {
+  .sec {
+    padding: 48px 6%;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .brand b {
+    font-size: 15px;
+  }
+
+  footer {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .fsoc {
+    justify-content: center;
+  }
+
+  .mnav {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  * {
+    transition: none !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<a class="skip" href="#main">Saltar al contenido</a>
+<div id="bar" aria-hidden="true"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="sprig" viewBox="0 0 170 20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+    <path d="M6 10h158"/>
+    <path d="M85 10c-5-8-5-12 0-9 5-3 5 1 0 9z" fill="currentColor"/>
+    <path d="M60 10c-6-8-14-8-20-3 6 6 14 6 20 3zM110 10c6-8 14-8 20-3-6 6-14 6-20 3z"/>
+    <path d="M32 10c-5 6-11 7-17 3 5-6 11-7 17-3zM138 10c5 6 11 7 17 3-5-6-11-7-17-3z"/>
+  </symbol>
+</svg>
+
+<header class="top">
+  <a class="brand" href="index.html#inicio" aria-label="Entre Cuentos, ir al inicio">
+    <span class="mark" aria-hidden="true">ENTRE<br>CUENTOS</span>
+    <b>Entre Cuentos</b>
+  </a>
+
+  <button class="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">☰</button>
+
+  <nav id="nav" aria-label="Principal">
+    <a href="index.html#inicio">Inicio</a>
+    <a href="index.html#cuentos">Cuentos</a>
+    <a href="index.html#portafolio" aria-current="page">Portafolio</a>
+    <a href="index.html#redes">Redes</a>
+    <a href="index.html#contacto">Contacto</a>
+  </nav>
+</header>
+
+<div class="wrap">
+
+<aside class="side" aria-label="Navegación de la wiki">
+
+  <details>
+    <summary>Cuentos</summary>
+    <ul>
+      <li><a href="index.html#cuento-bella-durmiente">La Bella Durmiente</a></li>
+      <li><a href="index.html#cuento-cenicienta">La Cenicienta</a></li>
+      <li><a href="index.html#cuento-caperucita-roja">Caperucita Roja</a></li>
+      <li><a href="index.html#cuento-hansel-y-gretel">Hansel y Gretel</a></li>
+      <li><a href="index.html#cuento-blanca-nieves">Blanca Nieves</a></li>
+      <li><a href="index.html#cuento-lobo-y-cabritos">El Lobo y los Siete Cabritos</a></li>
+    </ul>
+  </details>
+
+  <details open>
+    <summary>Portafolio</summary>
+    <ul>
+      <li><a href="dibujo.html">Iniciación al dibujo</a></li>
+      <li><a href="fotografia.html">Fotografía</a></li>
+      <li><a href="modelado.html">Modelado y animación 3D</a></li>
+      <li><a href="señaletica.html">Señalética y señalización</a></li>
+      <li><a href="impresion.html">Sistemas de impresión</a></li>
+      <li><a href="vectoriales.html" aria-current="page">Imágenes vectoriales</a></li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>Recursos</summary>
+    <ul>
+      <li>
+        <a href="https://drive.google.com/drive/folders/1yC45oHP_wcAV3M6TzxEJzGehF3pG0WkI?usp=sharing" target="_blank" rel="noopener noreferrer">Carpeta de recursos</a>
+      </li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>Expo Diseño</summary>
+    <ul>
+      <li><a href="index.html#introduccion">¿Qué es Expo Diseño?</a></li>
+      <li><a href="index.html#redes">Redes</a></li>
+      <li><a href="index.html#faq">Preguntas frecuentes</a></li>
+      <li><a href="index.html#contacto">Contacto</a></li>
+    </ul>
+  </details>
+
+  <svg class="castle" viewBox="0 0 200 150" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M20 140h160M40 140V90l10-8V68l6-6 6 6v14l10 8v50M88 140V70l8-10V38l8-10 8 10v22l8 10v70M130 140V96l8-6V80l5-5 5 5v10l8 6v44"/>
+    <path d="M92 70h24M100 112h8v28h-8z"/>
+    <path d="M104 28V12l12 4-12 4"/>
+    <path d="M20 140c20-6 30-18 40-30M180 140c-18-6-28-16-36-28M30 128c-6-2-9-6-9-11 6 0 9 4 9 11zM170 128c6-2 9-6 9-11-6 0-9 4-9 11z"/>
+  </svg>
+
+</aside>
+
+<main id="main">
+<section class="sec">
+
+  <a class="back" href="index.html#portafolio">← Volver al portafolio</a>
+
+  <div class="mhero">
+
+    <div>
+      <div class="label">Tercer semestre</div>
+
+      <h1 class="mtitle">Diseño de imágenes vectoriales</h1>
+
+      <svg class="sprig" aria-hidden="true">
+        <use href="#sprig"/>
+      </svg>
+
+      <p>
+        Formas, color y síntesis visual. Se construyen ilustraciones y logotipos que se pueden escalar sin perder calidad.
+      </p>
+
+      <div class="chips">
+        <span>Formas</span>
+        <span>Color</span>
+        <span>Síntesis visual</span>
+      </div>
+
+      <a class="btn" href="https://drive.google.com/drive/folders/1yC45oHP_wcAV3M6TzxEJzGehF3pG0WkI?usp=sharing" target="_blank" rel="noopener noreferrer">
+        Ver carpeta completa
+        <span class="sr-only"> (pestaña nueva)</span>
+      </a>
+    </div>
+
+    <img
+      src="https://images.unsplash.com/photo-1545235617-9465d2a55698?auto=format&fit=crop&w=700&q=80"
+      alt="Composición visual de diseño"
+      width="700"
+      height="520"
+    >
+
+  </div>
+
+  <div class="label">Trabajos de los estudiantes</div>
+
+  <div class="grid">
+
+    <!--
+      Para agregar un trabajo, reemplaza un espacio por:
+
+      <figure class="work">
+        <img src="img/nombre-del-trabajo.webp" alt="Descripción del trabajo" width="700" height="520" loading="lazy">
+        <figcaption>
+          <h3>Nombre del trabajo</h3>
+          <p>Nombre del estudiante</p>
+        </figcaption>
+      </figure>
+    -->
+
+    <div class="ph">Espacio para el trabajo 1<br>de Diseño de imágenes vectoriales</div>
+
+    <div class="ph">Espacio para el trabajo 2<br>de Diseño de imágenes vectoriales</div>
+
+    <div class="ph">Espacio para el trabajo 3<br>de Diseño de imágenes vectoriales</div>
+
+    <div class="ph">Espacio para el trabajo 4<br>de Diseño de imágenes vectoriales</div>
+
+    <div class="ph">Espacio para el trabajo 5<br>de Diseño de imágenes vectoriales</div>
+
+    <div class="ph">Espacio para el trabajo 6<br>de Diseño de imágenes vectoriales</div>
+
+  </div>
+
+  <nav class="mnav" aria-label="Otras materias">
+    <a href="impresion.html">← Sistemas de impresión</a>
+    <a href="dibujo.html">Iniciación al dibujo →</a>
+  </nav>
+
+</section>
+</main>
+</div>
+
+<footer>
+
+  <div>
+    <div class="fbrand">Entre<br>Cuentos</div>
+    <p class="fsmall">Expo Diseño 2026 · UVM Villahermosa</p>
+  </div>
+
+  <div>
+    <h4>Navegación</h4>
+    <ul>
+      <li><a href="index.html#inicio">Inicio</a></li>
+      <li><a href="index.html#cuentos">Cuentos</a></li>
+      <li><a href="index.html#portafolio">Portafolio</a></li>
+      <li><a href="index.html#redes">Redes</a></li>
+    </ul>
+  </div>
+
+  <div>
+    <h4>Materias</h4>
+    <ul>
+      <li><a href="dibujo.html">Iniciación al dibujo</a></li>
+      <li><a href="fotografia.html">Fotografía</a></li>
+      <li><a href="modelado.html">Modelado y animación 3D</a></li>
+      <li><a href="señaletica.html">Señalética y señalización</a></li>
+      <li><a href="impresion.html">Sistemas de impresión</a></li>
+      <li><a href="vectoriales.html">Imágenes vectoriales</a></li>
+    </ul>
+  </div>
+
+  <div>
+    <h4>Recursos y contacto</h4>
+    <ul>
+      <li>
+        <a href="https://drive.google.com/drive/folders/1yC45oHP_wcAV3M6TzxEJzGehF3pG0WkI?usp=sharing" target="_blank" rel="noopener noreferrer">Carpeta de recursos</a>
+      </li>
+      <li><a href="index.html#faq">Preguntas frecuentes</a></li>
+      <li><a href="index.html#contacto">Escríbenos</a></li>
+    </ul>
+  </div>
+
+  <div class="fsoc">
+    <a href="index.html#redes" aria-label="Instagram">◎</a>
+    <a href="index.html#redes" aria-label="Facebook">f</a>
+    <a href="index.html#redes" aria-label="YouTube">▶</a>
+  </div>
+
+  <div class="fbot">
+    <span>© 2026 Entre Cuentos. Todos los derechos reservados.</span>
+    <a href="#">Volver arriba ↑</a>
+  </div>
+
+</footer>
+
+<button id="up" aria-label="Volver arriba">↑</button>
+
+<script>
+const burger = document.querySelector('.burger');
+const nav = document.querySelector('#nav');
+
+function setMenu(open) {
+  nav.classList.toggle('open', open);
+  burger.textContent = open ? '×' : '☰';
+  burger.setAttribute('aria-expanded', open);
+  burger.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+}
+
+burger.addEventListener('click', () => {
+  setMenu(!nav.classList.contains('open'));
+});
+
+nav.addEventListener('click', e => {
+  if (e.target.closest('a')) setMenu(false);
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') setMenu(false);
+});
+
+const bar = document.querySelector('#bar');
+const up = document.querySelector('#up');
+
+addEventListener('scroll', () => {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  bar.style.width = (max > 0 ? scrollY / max * 100 : 0) + '%';
+  up.classList.toggle('show', scrollY > 700);
+}, { passive: true });
+
+up.addEventListener('click', () => {
+  scrollTo({ top: 0, behavior: 'smooth' });
+});
+</script>
+
+</body>
+</html>
